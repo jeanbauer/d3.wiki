@@ -1,34 +1,24 @@
-**D3.js** is a JavaScript library for manipulating documents based on data. **D3** helps you bring data to life using HTML, SVG and CSS. D3’s emphasis on web standards gives you the full capabilities of modern browsers without tying yourself to a proprietary framework, combining powerful visualization components and a data-driven approach to Document Object Model (DOM) manipulation.
+**D3.js** é uma biblioteca de JavaScript para manipulação de documentos com base em dados. **D3** ajuda a trazer dados para a vida fazendo uso de HTML, SVG and CSS. A ênfase da biblioteca D3 em padrões web lhe proporciona todos os recursos de navegadores modernos sem amarrar você a um framework, combinando poderosos componentes de visualização e uma abordagem orientada à dados para a manipulação do Documento Object Model (DOM).
 
-## Resources
+## Recursos
 
-* [Introduction](http://d3js.org/)
-* [Examples Gallery](/mbostock/d3/wiki/Gallery)
-* [Tutorials and Talks](/mbostock/d3/wiki/Tutorials)
+* [Introdução](http://d3js.org/)
+* [Galeria de exemplos](/mbostock/d3/wiki/Gallery)
+* [Tutoriais e palestras](/mbostock/d3/wiki/Tutorials)
 * [API Reference](/mbostock/d3/wiki/API-Reference)
-* [API 中文手册](https://github.com/mbostock/d3/wiki/API--%E4%B8%AD%E6%96%87%E6%89%8B%E5%86%8C)
-* [Release Notes](/mbostock/d3/releases)
+* [Notas de lançamento](/mbostock/d3/releases)
 * [Plugins](/mbostock/d3/wiki/Plugins)
-* [d3.js on Stack Overflow](http://stackoverflow.com/questions/tagged/d3.js)
-* [d3-js Google Group](http://groups.google.com/group/d3-js)
+* [d3.js no Stack Overflow](http://stackoverflow.com/questions/tagged/d3.js)
+* [d3-js no Google Group](http://groups.google.com/group/d3-js)
+* [Em inglês](/mbostock/d3/wiki)
 
-### Translations (Unofficial)
+## Browser / Suporte da plataforma
 
-* [한국어](/zziuni/d3/wiki)
-* [日本語](/mbostock/d3/wiki/JP-Home)
-* [简体中文](/mbostock/d3/wiki/CN-Home)
-* [繁體中文](/mbostock/d3/wiki/TW-Home)
-* [Русский](/mbostock/d3/wiki/API-Reference-\(русскоязычная-версия\))
-* [Türkçe](/ahmetkurnaz/d3/wiki)
-* [Indonesian](/widiantonugroho/d3/wiki)
+D3 suporta os chamados navegadores "modernos", o que geralmente significa tudo _exceto_ IE8 e versões mais antigas. D3 é testado com Firefox, Chrome, Safari, Opera, IE9+, Android e iOS. Partes de D3 podem funcionar em navegadores mais antigos, como o núcleo biblioteca D3 possui requisitos mínimos: JavaScript e o [W3C DOM] (http://www.w3.org/DOM/) API. D3 utiliza o [Selectors API] (http://www.w3.org/TR/selectors-api/) Level 1, mas você pode carregar [Sizzle] (http://sizzlejs.com/) para compatibilidade. Você precisará de um navegador moderno para usar [SVG] (http://www.w3.org/TR/SVG/) e [Transições em CSS3] (http://www.w3.org/TR/css3-transitions/). D3 não é uma camada de compatibilidade, por isso, se o seu navegador não suporta padrões, você está sem sorte. Desculpa!
 
-## Browser / Platform Support
+D3 também roda no [Node.js](http://nodejs.org/). Use 'npm install d3' para instalar.
 
-D3 supports so-called “modern” browsers, which generally means everything _except_ IE8 and older versions. D3 is tested against Firefox, Chrome, Safari, Opera, IE9+, Android and iOS. Parts of D3 may work in older browsers, as the core D3 library has minimal requirements: JavaScript and the [W3C DOM](http://www.w3.org/DOM/) API. D3 uses the [Selectors API](http://www.w3.org/TR/selectors-api/) Level 1, but you can preload [Sizzle](http://sizzlejs.com/) for compatibility. You'll need a modern browser to use [SVG](http://www.w3.org/TR/SVG/) and [CSS3 Transitions](http://www.w3.org/TR/css3-transitions/). D3 is not a compatibility layer, so if your browser doesn't support standards, you're out of luck. Sorry!
-
-D3 also runs on [Node.js](http://nodejs.org/). Use `npm install d3` to install it.
-
-Note that because Node itself lacks a DOM and multiple DOM implementations exist for it (e.g., [JSDOM](https://github.com/tmpvar/jsdom)), you'll need to explicitly pass in a DOM element to your d3 methods like so:
+Observe que como o próprio Node carece de diversas implementações existirem para o DOM (por exemplo, [JSDOM] (https://github.com/tmpvar/jsdom)), você vai precisar passar explicitamente em um elemento DOM ao seu d3 métodos assim:
 
 ```js
 var d3 = require("d3"),
@@ -38,60 +28,60 @@ var document = jsdom.jsdom(),
     svg = d3.select(document.body).append("svg");
 ```
 
-D3 can also run within a [WebWorker](http://www.whatwg.org/specs/web-apps/current-work/multipage/workers.html) by creating a [custom build](/mbostock/smash/wiki) containing only the desired (non-DOM) features.
+D3 também consegue rodar dentro de um [WebWorker](http://www.whatwg.org/specs/web-apps/current-work/multipage/workers.html) criando uma [build costumizada](/mbostock/smash/wiki) contendo apenas as features, não pertencentes ao DOM, desejadas.
 
-## Installing
+## Instalando
 
-Download the latest version here:
+Baixe a ultima versão aqui:
 
 * <https://github.com/mbostock/d3/releases>
 
-Or, to link directly to the latest release, copy this snippet:
+Ou, para um link direto com a ultima versão, copie o trecho:
 
 ```html
 <script src="http://d3js.org/d3.v3.min.js" charset="utf-8"></script>
 ```
 
-**Note:** the non-minified source code contains non-ASCII characters and must be served with UTF-8 encoding, either via the `charset="utf-8"` attribute on the script tag or by adding `<meta charset="utf-8">` to the top of the page. If you see a SyntaxError: Unexpected token ILLEGAL at `var Ï€ = Math.PI`, it is because you are serving the non-minified source with the incorrect ISO-8859-1 encoding. See this [StackOverflow answer](http://stackoverflow.com/a/14301241) for more information.
+**Nota:** o código-fonte não minificado contém caracteres não pertencentes à tabela ASCII e deve ser mantido com codificação UTF-8, quer através do `charset ="utf-8"` atributo na tag script ou adicionando `<meta charset = "utf-8"> `no início da página. Se você se deparar com um SyntaxError: Unexpected token ILLEGAL at `var Ï€ = Math.PI`, é porque você está servindo a fonte não minificada com a codificação ISO-8859-1 incorreta. Veja esta [resposta no StackOverflow] (http://stackoverflow.com/a/14301241) para obter mais informações.
 
-If you want the full repository including tests, download or clone the D3 git repository:
+Se você quiser o repositório completo, incluindo testes, faça o download ou clone o repositório D3 no Git:
 
 * <https://github.com/mbostock/d3/zipball/master>
 
-D3 is also available via numerous package managers, including: [NPM](https://npmjs.org/package/d3) (Node.js), [Bower](http://bower.io/search/?q=d3), [Browserify](http://browserify.org/), [Component](http://component.io/), [Jam](http://jamjs.org/packages/#/details/d3), [Composer / Packagist](https://packagist.org/packages/mbostock/d3) (PHP), [SPM](https://spmjs.org/gallery/d3/), [JSPM](http://jspm.io/), [NuGet](https://www.nuget.org/packages/d3/) (.Net), and [AMD](https://github.com/amdjs/amdjs-api/blob/master/AMD.md) (e.g., [RequireJS](http://requirejs.org/)). The official releases of D3 are on [NPM](https://npmjs.org/package/d3) and [GitHub](/mbostock/d3) only; support for other package managers is unofficial and maintained by contributors.
+D3 também está disponível via inúmeros gerenciadores de pacotes, incluindo: [NPM](https://npmjs.org/package/d3) (Node.js), [Bower](http://bower.io/search/?q=d3), [Browserify](http://browserify.org/), [Component](http://component.io/), [Jam](http://jamjs.org/packages/#/details/d3), [Composer / Packagist](https://packagist.org/packages/mbostock/d3) (PHP), [SPM](https://spmjs.org/gallery/d3/), [JSPM](http://jspm.io/), [NuGet](https://www.nuget.org/packages/d3/) (.Net), and [AMD](https://github.com/amdjs/amdjs-api/blob/master/AMD.md) (por exemplo, [RequireJS](http://requirejs.org/)). Lançamentos oficiais da biblioteca D3 estão no [NPM](https://npmjs.org/package/d3) e [GitHub](/mbostock/d3) apenas; suporte para outros gerenciadores não são oficiais e são mantidos por contribuidores.
 
-## Using
+## Usando
 
-When developing locally, note that your browser may enforce strict permissions for reading files out of the local file system. **If you use [d3.xhr](wiki/Requests) locally (including d3.json et al.), you must have a local web server.** For example, you can run Python's built-in server:
+Quando desenvolvendo localmente, note que seu browser pode impor permissões estritas para a leitrua de arquivos do sistema de arquivos locais. **Se você utilizar [d3.xhr](wiki/Requests) localmente (Incluindo d3.json etc.), você deve ter um servidor web local. **Por exemplo, você pode rodar um servidor Python built-in.
 
     python -m SimpleHTTPServer 8888 &
 
-or for Python 3+
+ou para Python 3+
 
     python -m http.server 8888 &
 
-If you have have PHP installed you could try
+Se você tem PHP instalado você pode tentar
 
     php -S localhost:8888
 
-or if you are running Ruby you can use
+Ou se você estiver rodando em Ruby, poderá usar
 
     ruby -run -e httpd . -p 8888
 
-Once this is running, go to <http://localhost:8888/>.
+Uma vez rodando, vá para <http://localhost:8888/>.
 
-Or if you are running nodejs you can do
+Ou, se estiver rodando em Node.js, use
 
     npm install http-server -g
     http-server
 
-Another option is to start a local jetty instance, by using the jetty-runner library with the JVM already installed on your system. In order to achieve this you'll need to download [jetty-runner](http://central.maven.org/maven2/org/eclipse/jetty/jetty-runner/9.3.0.M0/jetty-runner-9.3.0.M0.jar), then you can simply do:
+Outra opção é inciar uma jetty instance, usando a biblioteca jetty-runner com a JVM já instalada. Para conseguir isso você precisa baixar a [jetty-runner](http://central.maven.org/maven2/org/eclipse/jetty/jetty-runner/9.3.0.M0/jetty-runner-9.3.0.M0.jar), depois, você pode simplesmente digitar:
 
     java -jar jetty-runner-9.3.0.M0.jar  --port 8080  .
 
-and this will start the server on http://localhost:8080 as usual from the current directory, or a different directory, simply changing '.' to the path to that directory.
+O trecho vai deixar o servidor on em http://localhost:8080 como de costume a partir do diretório atual, ou um diretório diferente, simplesmente mudando '.' para o caminho do diretório.
 
-D3 supports the asynchronous module definition (AMD) API. For example, if you use [RequireJS](http://requirejs.org/), you may load as follows:
+D3 suporta a API de definição de módulo assíncrono (asynchronous module definition)(AMD). Por exemplo, se você usar [RequireJS](http://requirejs.org/), você pode carregar como a seguir:
 
 ```js
 require.config({paths: {d3: "http://d3js.org/d3.v3.min"}});
@@ -101,18 +91,18 @@ require(["d3"], function(d3) {
 });
 ```
 
-## Modifying
+## Modificando
 
-If you want to modify how D3 is implemented, click the "Fork" button in the top-right corner of this page, and then clone your fork from the command line by replacing *username* with your GitHub username:
+Se você quiser modificar o modo como D3 foi implementado, clique no botão "Fork" no topo-direito da página, e depois clone seu fork a partir da linha de comando substituindo o *username* pelo seu nome no GitHub:
 
 ```bash
 git clone git://github.com/username/d3.git
 ```
 
-The D3 repository should work out of the box if you just want to create new visualizations using D3. On the other hand, if you want to extend D3 with new features, fix bugs, or run tests, you should [fork the D3 repository](/mbostock/d3), and install [Node.js](http://nodejs.org/) (version 0.10.x or higher). From the root directory of this repository, you can then install D3's dependencies:
+O repositório D3 deve trabalhar "out of the box" (sem a necessidade de download do projeto) se você quiser apenas criar novas visualizações usando D3. Por outro lado, se você quiser extender a biblioteca D3 com novas features, arrumar bugs, ou rodar testes, você deve dar [fork neste repositório D3](/mbostock/d3), e instalar [Node.js](http://nodejs.org/) (versão 0.10.x ou maior). A partir da raiz desse diretório, você pode instalar as depêndencias da biblioteca D3. 
 
     npm install
 
-To run the tests, use:
+Para rodar os testes use:
 
     make test
