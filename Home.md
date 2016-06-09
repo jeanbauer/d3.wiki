@@ -1,24 +1,24 @@
-**D3.js** é uma biblioteca de JavaScript para manipulação de documentos com base em dados. **D3** ajuda a trazer dados para a vida fazendo uso de HTML, SVG and CSS. A ênfase da biblioteca D3 em padrões web lhe proporciona todos os recursos de navegadores modernos sem amarrar você a um framework, combinando poderosos componentes de visualização e uma abordagem orientada à dados para a manipulação do Documento Object Model (DOM).
+**D3.js** é uma biblioteca JavaScript para manipulação de documentos baseados em dados. **D3** ajuda a trazer dados para a vida fazendo uso de HTML, SVG and CSS. A ênfase da biblioteca D3 em padrões web lhe proporciona todos os recursos de navegadores modernos sem amarrar você a um framework, combinando poderosos componentes de visualização e uma abordagem orientada à dados para a manipulação do Documento Object Model (DOM).
 
 ## Recursos
 
 * [Introdução](http://d3js.org/)
-* [Galeria de exemplos](/mbostock/d3/wiki/Gallery)
-* [Tutoriais e palestras](/mbostock/d3/wiki/Tutorials)
-* [API Reference](/mbostock/d3/wiki/API-Reference)
-* [Notas de lançamento](/mbostock/d3/releases)
+* [Galeria de Exemplos](/mbostock/d3/wiki/Gallery)
+* [Tutoriais e Palestras](/mbostock/d3/wiki/Tutorials)
+* [Referência da API](/mbostock/d3/wiki/API-Reference)
+* [Notas de Lançamento](/mbostock/d3/releases)
 * [Plugins](/mbostock/d3/wiki/Plugins)
 * [d3.js no Stack Overflow](http://stackoverflow.com/questions/tagged/d3.js)
 * [d3-js no Google Group](http://groups.google.com/group/d3-js)
-* [Em inglês](/mbostock/d3/wiki)
+* [Em Inglês](/mbostock/d3/wiki)
 
 ## Browser / Suporte da plataforma
 
-D3 suporta os chamados navegadores "modernos", o que geralmente significa tudo _exceto_ IE8 e versões mais antigas. D3 é testado com Firefox, Chrome, Safari, Opera, IE9+, Android e iOS. Partes de D3 podem funcionar em navegadores mais antigos, como o núcleo biblioteca D3 possui requisitos mínimos: JavaScript e o [W3C DOM] (http://www.w3.org/DOM/) API. D3 utiliza o [Selectors API] (http://www.w3.org/TR/selectors-api/) Level 1, mas você pode carregar [Sizzle] (http://sizzlejs.com/) para compatibilidade. Você precisará de um navegador moderno para usar [SVG] (http://www.w3.org/TR/SVG/) e [Transições em CSS3] (http://www.w3.org/TR/css3-transitions/). D3 não é uma camada de compatibilidade, por isso, se o seu navegador não suporta padrões, você está sem sorte. Desculpa!
+D3 suporta os chamados navegadores "modernos", o que geralmente significa tudo _exceto_ IE8 e versões mais antigas. D3 é testado com Firefox, Chrome, Safari, Opera, IE9+, Android e iOS. Partes de D3 podem funcionar em navegadores mais antigos, uma vez que o núcleo da biblioteca do D3 possui requisitos mínimos: JavaScript a API [W3C DOM] (http://www.w3.org/DOM/). D3 utiliza o [Selectors API] (http://www.w3.org/TR/selectors-api/) Level 1, mas você pode pré carregar o [Sizzle] (http://sizzlejs.com/) para compatibilidade. Você precisará de um navegador moderno para usar [SVG] (http://www.w3.org/TR/SVG/) e [Transições em CSS3] (http://www.w3.org/TR/css3-transitions/). D3 não é uma camada de compatibilidade, por isso, se o seu navegador não suporta padrões, você está sem sorte. Desculpe!
 
 D3 também roda no [Node.js](http://nodejs.org/). Use 'npm install d3' para instalar.
 
-Observe que como o próprio Node carece de diversas implementações existirem para o DOM (por exemplo, [JSDOM] (https://github.com/tmpvar/jsdom)), você vai precisar passar explicitamente em um elemento DOM ao seu d3 métodos assim:
+Observe que como o próprio Node carece de um DOM e por diversas implementações DOM existirem para ele (por exemplo, [JSDOM] (https://github.com/tmpvar/jsdom)), você vai precisar passar explicitamente em um elemento DOM ao seu d3 métodos assim:
 
 ```js
 var d3 = require("d3"),
@@ -32,11 +32,11 @@ D3 também consegue rodar dentro de um [WebWorker](http://www.whatwg.org/specs/w
 
 ## Instalando
 
-Baixe a ultima versão aqui:
+Baixe a última versão aqui:
 
 * <https://github.com/mbostock/d3/releases>
 
-Ou, para um link direto com a ultima versão, copie o trecho:
+Ou, para um link direto com a última versão, copie o trecho:
 
 ```html
 <script src="http://d3js.org/d3.v3.min.js" charset="utf-8"></script>
