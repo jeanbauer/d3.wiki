@@ -1,4 +1,4 @@
-**D3.js** é uma biblioteca JavaScript para manipulação de documentos baseados em dados. **D3** ajuda a trazer dados para a vida fazendo uso de HTML, SVG and CSS. A ênfase da biblioteca D3 em padrões web lhe proporciona todos os recursos de navegadores modernos sem amarrar você a um framework, combinando poderosos componentes de visualização e uma abordagem orientada à dados para a manipulação do Documento Object Model (DOM).
+**D3.js** é uma biblioteca JavaScript para manipulação de documentos baseados em dados. **D3** ajuda a trazer dados para a vida fazendo uso de HTML, SVG e CSS. A ênfase da biblioteca D3 em padrões web lhe proporciona todos os recursos de navegadores modernos sem amarrar você a um framework, combinando poderosos componentes de visualização e uma abordagem orientada à dados para a manipulação do Documento Object Model (DOM).
 
 ## Recursos
 
