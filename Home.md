@@ -33,7 +33,7 @@
 
 ## Começando
 
-[Observable](https://observablehq.com/?utm_source=d3js-org&utm_medium=banner&utm_campaign=try-observable) é a maneira mais rápida de começar a trabalhar com D3. Leia a [introdução](https://observablehq.com/@d3/learn-d3) ou navegue na [galeria de exemplos D3](https://observablehq.com/@d3/gallery?utm_source=d3js-org&utm_medium=banner&utm_campaign =try-observable) para inspiração e, em seguida, pegue um notebook!
+[Observable](https://observablehq.com/?utm_source=d3js-org&utm_medium=banner&utm_campaign=try-observable) é a maneira mais rápida de começar a trabalhar com D3. Leia a [introdução](https://observablehq.com/@d3/learn-d3) ou navegue na [galeria de exemplos D3](https://observablehq.com/@d3/gallery?utm_source=d3js-org&utm_medium=banner&utm_campaign=try-observable) para inspiração e, em seguida, pegue um notebook!
 
 ## Instalando
 
