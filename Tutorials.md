@@ -18,7 +18,7 @@ Os tutoriais podem não estar atualizados com a última versão 4.0 do D3; consi
 - [Pensando com Joins](http://bost.ocks.org/mike/join/)
 - [Como funcionam as seleções](http://bost.ocks.org/mike/selection/)
 - [Como as seleções funcionam (coreano)](http://hanmomhanda.github.io/Docs/d3/How-Selections-Work.html)
-- [Padrão de Atualização Geral, Partes I](http://bl.ocks.org/mbostock/3808218), [II](http://bl.ocks.org/mbostock/3808221) e [III](http: //bl.ocks.org/mbostock/3808234)
+- [Padrão de Atualização Geral, Partes I](http://bl.ocks.org/mbostock/3808218), [II](http://bl.ocks.org/mbostock/3808221) e [III](http://bl.ocks.org/mbostock/3808234)
 - [Seleções aninhadas](http://bost.ocks.org/mike/nest/)
 - [Constância de objeto](http://bost.ocks.org/mike/constancy/)
 - [Trabalhando com Transições](http://bost.ocks.org/mike/transition/)
@@ -41,8 +41,8 @@ Os tutoriais podem não estar atualizados com a última versão 4.0 do D3; consi
 - [Como fazer uma visualização de rede interativa](http://flowingdata.com/2012/08/02/how-to-make-an-interactive-network-visualization/) - Jim Vallandingham
 - [Aprenda a fazer visualizações de dados com D3](http://www.dashingd3js.com/) - Dashingd3js
 - [Introdução ao D3 e visualizações baseadas em dados](http://www.skillshare.com/Introduction-to-d3js-and-data-driven-visualizations/1912580409) - Kenny Peng
-- [http://nowherenearithaca.blogspot.com/2012/06/annotating-d3-example-with-docco.html](http://nowherenearithaca.blogspot.com/2012/06/annotating-d3-example-with -docco.html) - Brad Flyon
-- [D3 Tips and Tricks Blog](http://www.d3noob.org/) e [versão do livro em pdf](https://leanpub.com/D3-Tips-and-Tricks) e [leia o texto completo online] (https://leanpub.com/D3-Tips-and-Tricks/read) - D3noob
+- [http://nowherenearithaca.blogspot.com/2012/06/annotating-d3-example-with-docco.html](http://nowherenearithaca.blogspot.com/2012/06/annotating-d3-example-with-docco.html) - Brad Flyon
+- [D3 Tips and Tricks Blog](http://www.d3noob.org/) e [versão do livro em pdf](https://leanpub.com/D3-Tips-and-Tricks) e [leia o texto completo online](https://leanpub.com/D3-Tips-and-Tricks/read) - D3noob
 - [Introdução ao D3 Geo](http://www.maori.geek.nz/d3_js_geo_fun) - Graham Jenson
 - [Primeira olhada no D3 (curso codecademy)](http://www.codecademy.com/courses/web-beginner-en-kcP9b) - Jiecheng
 - [Criando gráficos interativos com D3](http://blog.ilukwe.com/post/52094586400/creating-interactive-charts-with-d3-js) - Anthony Ilukwe
