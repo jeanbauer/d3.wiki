@@ -29,7 +29,7 @@ D3 é uma [coleção de módulos](https://github.com/d3) que são projetados par
 * [Escalas](#escalas-d3-scale) ([Continuos](#continuous-scales), [Sequencial](#escalas-sequenciais), [Divergente](#escalas-divergente), [Quantizar](#escalas-de-quantização), [Ordinais](#escalas-ordinais))
 * [Seleções](#seleções-d3-selection) ([Selecionando](#selecionando-elements), [Modificando](#modificando-elements), [Data](#junção-de-dados), [Eventos](#manipulando-eventos), [Controle](#controle-de-fluxo), [Variáveis locais](#variáveis-locais), [Namespaces](#namespaces))
 * [Formas](#formas-d3-shape) ([Arcos](#arcos), [Pies](#pies), [Linhas](#lines), [Areas](#areas), [Curvas](#curvas), [Ligações](#links), [Simbolos](#simbolos), [Pilhas](#pilhas))
-* [Formatos de hora](#formatos-de-hora-d3-time-format)
+* [Formatos de hora](#formatos-de-tempo-d3-time-format)
 * [Intervalos de tempo](#intervalos-de-tempo-d3-time)
 * [Temporizadores](#temporizadores-d3-timer)
 * [Transições](#Transições-d3-transition)
