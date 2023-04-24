@@ -15,7 +15,7 @@ Data-Driven Documents
 - [Google Group](https://groups.google.com/group/d3-js)
 - [Gitter](https://gitter.im/d3/d3)
 
-### [API Reference](https://github.com/d3/d3/blob/master/API.md)
+### [API Reference](https://github.com/jeanbauer/d3/wiki/API-Reference)
 * [Arrays](https://github.com/d3/d3/blob/master/API.md#arrays-d3-array)
 * [Eixos](https://github.com/d3/d3/blob/master/API.md#axes-d3-axis)
 * [Brushes](https://github.com/d3/d3/blob/master/API.md#brushes-d3-brush)
