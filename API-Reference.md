@@ -5,35 +5,35 @@ D3 é uma [coleção de módulos](https://github.com/d3) que são projetados par
 
 
 * [Arrays](#arrays-d3-array) ([Estatística](#statistics), [Busca](#search), [Iteráveis](#iterables), [Conjuntos](#sets), [Transformações](#transformations), [Histogramas](#histograms), [Interando](#interning))
-* [Eixos](#axes-d3-axis)
+* [Eixos](#eixos-d3-axis)
 * [Brushes](#brushes-d3-brush)
 * [Chords](#chords-d3-chord)
-* [Cores](#colors-d3-color)
-* [Esquema de cores](#color-schemes-d3-scale-chromatic)
-* [Contornos](#contours-d3-contour)
-* [Diagrama Voronoi](#voronoi-diagrams-d3-delaunay)
+* [Cores](#cores-d3-color)
+* [Esquema de cores](#esquema-de-cores-d3-scale-chromatic)
+* [Contornos](#contornos-d3-contour)
+* [Diagrama Voronoi](#diagrama-voronoi-d3-delaunay)
 * [Dispatches](#dispatches-d3-dispatch)
 * [Dragging](#dragging-d3-drag)
-* [Valores separados por delimitador](#delimiter-separated-values-d3-dsv)
+* [Valores separados por delimitador](#valores-separados-por-delimitador-d3-dsv)
 * [Easings](#easings-d3-ease)
 * [Fetches](#fetches-d3-fetch)
-* [Forças](#forces-d3-force)
-* [Formatos numéricos](#number-formats-d3-format)
-* [Geografias](#geographies-d3-geo) ([Paths](#paths), [Projeções](#projections), [Esférica matemática](#spherical-math), [Formas Esféricas](#spherical-shapes), [Streams](#streams), [](#Transformações))
-* [Hierarquias](#hierarchies-d3-hierarchy)
-* [Interpoladores](#interpolators-d3-interpolate)
+* [Forças](#forças-d3-force)
+* [Formatos numéricos](#formatos-numéricos-d3-format)
+* [Geografias](#Geografias-d3-geo) ([Paths](#paths), [Projeções](#projeções), [Esférica matemática](#esférica-matemática), [Formas Esféricas](#formas-esféricas), [Streams](#streams), [Transformações](#Transformações))
+* [Hierarquias](#hierarquias-d3-hierarchy)
+* [Interpoladores](#interpoladores-d3-interpolate)
 * [Paths](#paths-d3-path)
-* [Polígonos](#polygons-d3-polygon)
+* [Polígonos](#polígonos-d3-polygon)
 * [Quadtrees](#quadtrees-d3-quadtree)
-* [Random Numbers](#random-numbers-d3-random)
-* [Escalas](#scales-d3-scale) ([Continuos](#continuous-scales), [Sequencial](#sequential-scales), [Divergente](#diverging-scales), [Quantizar](#quantize-scales), [Ordinal](#ordinal-scales))
-* [Seleções](#selections-d3-selection) ([Selecionando](#selecting-elements), [Modificando](#modifying-elements), [Data](#joining-data), [Eventos](#handling-events), [Controle](#control-flow), [Variáveis locais](#local-variables), [Namespaces](#namespaces))
-* [Formas](#shapes-d3-shape) ([Arcos](#arcs), [Pies](#pies), [Linhas](#lines), [Areas](#areas), [Curvas](#curves), [Ligações](#links), [Simbolos](#symbols), [Pilhas](#stacks))
-* [Formatos de hora](#time-formats-d3-time-format)
-* [Intervalos de tempo](#time-intervals-d3-time)
-* [Temporizadores](#timers-d3-timer)
-* [Transições](#transitions-d3-transition)
-* [Zoom](#zooming-d3-zoom)
+* [Números aleatórios](#números-aleatórios-d3-random)
+* [Escalas](#escalas-d3-scale) ([Continuos](#continuous-scales), [Sequencial](#escalas-sequenciais), [Divergente](#escalas-divergente), [Quantizar](#escalas-de-quantização), [Ordinais](#escalas-ordinais))
+* [Seleções](#seleções-d3-selection) ([Selecionando](#selecionando-elements), [Modificando](#modificando-elements), [Data](#junção-de-dados), [Eventos](#manipulando-eventos), [Controle](#controle-de-fluxo), [Variáveis locais](#variáveis-locais), [Namespaces](#namespaces))
+* [Formas](#formas-d3-shape) ([Arcos](#arcos), [Pies](#pies), [Linhas](#lines), [Areas](#areas), [Curvas](#curvas), [Ligações](#links), [Simbolos](#simbolos), [Pilhas](#pilhas))
+* [Formatos de hora](#formatos-de-hora-d3-time-format)
+* [Intervalos de tempo](#intervalos-de-tempo-d3-time)
+* [Temporizadores](#temporizadores-d3-timer)
+* [Transições](#Transições-d3-transition)
+* [Zoom](#zoom-d3-zoom)
 
 D3 usa [versão semântica](http://semver.org/). A versão atual é exposta como d3.version.
 
@@ -1065,7 +1065,7 @@ Transforme o DOM selecionando elementos e juntando-se aos dados.
 * [d3.create](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#create) - cria e seleciona um elemento separado.
 * [d3.creator](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#creator) - cria um elemento por nome.
 
-### [Dados de junção](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#joining-data)
+### [Junção de Dados](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#joining-data)
 
 * [*selection*.data](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_data) - bind elements to data.
 * [*selection*.join](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_join) - enter, update or exit elements based on data.
