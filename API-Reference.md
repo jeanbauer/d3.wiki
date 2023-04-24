@@ -1,784 +1,1405 @@
-> [Wiki](Home) ▸ **API Reference**
-
-Everything in D3 is scoped under the `d3` namespace.
-
-D3 uses [semantic versioning](http://semver.org). You can find the current version of D3 as `d3.version`.
-
-See one of:
-
-* [Behaviors](#d3behavior-behaviors) - reusable interaction behaviors
-* [Core](#d3-core) - selections, transitions, data, localization, colors, etc.
-* [Geography](#d3geo-geography) - project spherical coordinates, latitude & longitude math
-* [Geometry](#d3geom-geometry) - utilities for 2D geometry, such as Voronoi diagrams and quadtrees
-* [Layouts](#d3layout-layouts) - derive secondary data for positioning elements
-* [Scales](#d3scale-scales) - convert between data and visual encodings
-* [SVG](#d3svg-svg) - utilities for creating Scalable Vector Graphics
-* [Time](#d3time-time) - parse or format times, compute calendar intervals, etc.
-
-## [d3 (core)](Core)
-
-### [Selections](Selections)
-
-* [d3.event](Selections#d3_event) - access the current user event for interaction.
-* [d3.mouse](Selections#d3_mouse) - gets the mouse position relative to a specified container.
-* [d3.select](Selections#d3_select) - select an element from the current document.
-* [d3.selectAll](Selections#d3_selectAll) - select multiple elements from the current document.
-* [d3.selection](Selections#d3_selection) - augment the selection prototype, or test instance types.
-* [d3.touch](Selections#d3_touch) - gets a touch position relative to a specified container.
-* [d3.touches](Selections#d3_touches) - gets the touch positions relative to a specified container.
-* [selection.append](Selections#append) - create and append new elements.
-* [selection.attr](Selections#attr) - get or set attribute values.
-* [selection.call](Selections#call) - call a function passing in the current selection.
-* [selection.classed](Selections#classed) - add or remove CSS classes.
-* [selection.data](Selections#data) - get or set data for a group of elements, while computing a relational join.
-* [selection.datum](Selections#datum) - get or set data for individual elements, without computing a join.
-* [selection.each](Selections#each) - call a function for each selected element.
-* [selection.empty](Selections#empty) - returns true if the selection is empty.
-* [selection.enter](Selections#enter) - returns placeholders for missing elements.
-* [selection.exit](Selections#exit) - returns elements that are no longer needed.
-* [selection.filter](Selections#filter) - filter a selection based on data.
-* [selection.html](Selections#html) - get or set inner HTML content.
-* [selection.insert](Selections#insert) - create and insert new elements before existing elements.
-* [selection.interrupt](Selections#interrupt) - immediately interrupt the current transition, if any.
-* [selection.node](Selections#node) - returns the first node in the selection.
-* [selection.on](Selections#on) - add or remove event listeners for interaction.
-* [selection.order](Selections#order) - reorders elements in the document to match the selection.
-* [selection.property](Selections#property) - get or set raw properties.
-* [selection.remove](Selections#remove) - remove elements from the document.
-* [selection.select](Selections#select) - subselect a descendant element for each selected element.
-* [selection.selectAll](Selections#selectAll) - subselect multiple descendants for each selected element.
-* [selection.size](Selections#size) - returns the number of elements in the selection.
-* [selection.sort](Selections#sort) - sort elements in the document based on data.
-* [selection.style](Selections#style) - get or set style properties.
-* [selection.text](Selections#text) - get or set text content.
-* [selection.transition](Selections#transition) - start a transition on the selected elements.
-
-### [Transitions](Transitions)
-
-* [d3.ease](Transitions#d3_ease) - customize transition timing.
-* [d3.timer](Transitions#d3_timer) - start a custom animation timer.
-* [d3.interpolate](Transitions#d3_interpolate) - interpolate two values.
-* [d3.interpolateArray](Transitions#d3_interpolateArray) - interpolate two arrays of values.
-* [d3.interpolateHcl](Transitions#d3_interpolateHcl) - interpolate two HCL colors.
-* [d3.interpolateHsl](Transitions#d3_interpolateHsl) - interpolate two HSL colors.
-* [d3.interpolateLab](Transitions#d3_interpolateLab) - interpolate two L\*a\*b\* colors.
-* [d3.interpolateNumber](Transitions#d3_interpolateNumber) - interpolate two numbers.
-* [d3.interpolateObject](Transitions#d3_interpolateObject) - interpolate two arbitrary objects.
-* [d3.interpolateRgb](Transitions#d3_interpolateRgb) - interpolate two RGB colors.
-* [d3.interpolateRound](Transitions#d3_interpolateRound) - interpolate two integers.
-* [d3.interpolateString](Transitions#d3_interpolateString) - interpolate two strings.
-* [d3.interpolateTransform](Transitions#d3_interpolateTransform) - interpolate two 2D matrix transforms.
-* [d3.interpolateZoom](Transitions#d3_interpolateZoom) - zoom and pan between two points smoothly.
-* [d3.interpolators](Transitions#d3_interpolators) - register a custom interpolator.
-* [d3.timer.flush](Transitions#d3_timer_flush) - immediately execute any zero-delay timers.
-* [d3.transition](Transitions#d3_transition) - start an animated transition.
-* [ease](Transitions#_ease) - a parametric easing function.
-* [interpolate](Transitions#_interpolate) - a parametric interpolation function.
-* [transition.attr](Transitions#attr) - smoothly transition to the new attribute value.
-* [transition.attrTween](Transitions#attrTween) - smoothly transition between two attribute values
-* [transition.call](Transitions#call) - call a function passing in the current transition.
-* [transition.delay](Transitions#delay) - specify per-element delay in milliseconds.
-* [transition.duration](Transitions#duration) - specify per-element duration in milliseconds.
-* [transition.each](Transitions#each) - add a listener for transition end events.
-* [transition.ease](Transitions#ease) - specify transition easing function.
-* [transition.empty](Transitions#empty) - returns true if the transition is empty.
-* [transition.filter](Transitions#filter) - filter a transition based on data.
-* [transition.node](Transitions#node) - returns the first node in the transition.
-* [transition.remove](Transitions#remove) - remove selected elements at the end of a transition.
-* [transition.select](Transitions#select) - start a transition on a descendant element for each selected element.
-* [transition.selectAll](Transitions#selectAll) - start a transition on multiple descendants for each selected element.
-* [transition.size](Transitions#size) - returns the number of elements in the selection.
-* [transition.style](Transitions#style) - smoothly transition to the new style property value.
-* [transition.styleTween](Transitions#styleTween) - smoothly transition between two style property values.
-* [transition.text](Transitions#text) - set the text content when the transition starts.
-* [transition.transition](Transitions#transition) - when this transition ends, start another one on the same elements.
-* [transition.tween](Transitions#tween) - specify a custom tween operator to run as part of the transition.
-
-### [Working with Arrays](Arrays)
-
-* [d3.ascending](Arrays#d3_ascending) - compare two values for sorting.
-* [d3.bisectLeft](Arrays#d3_bisectLeft) - search for a value in a sorted array.
-* [d3.bisector](Arrays#d3_bisector) - bisect using an accessor or comparator.
-* [d3.bisectRight](Arrays#d3_bisectRight) - search for a value in a sorted array.
-* [d3.bisect](Arrays#d3_bisect) - search for a value in a sorted array.
-* [d3.descending](Arrays#d3_descending) - compare two values for sorting.
-* [d3.deviation](Arrays#d3_deviation) - compute the standard deviation of an array of numbers.
-* [d3.entries](Arrays#d3_entries) - list the key-value entries of an associative array.
-* [d3.extent](Arrays#d3_extent) - find the minimum and maximum value in an array.
-* [d3.keys](Arrays#d3_keys) - list the keys of an associative array.
-* [d3.map](Arrays#d3_map) - a shim for ES6 maps, since objects are not hashes!
-* [d3.max](Arrays#d3_max) - find the maximum value in an array.
-* [d3.mean](Arrays#d3_mean) - compute the arithmetic mean of an array of numbers.
-* [d3.median](Arrays#d3_median) - compute the median of an array of numbers (the 0.5-quantile).
-* [d3.merge](Arrays#d3_merge) - merge multiple arrays into one array.
-* [d3.min](Arrays#d3_min) - find the minimum value in an array.
-* [d3.nest](Arrays#d3_nest) - group array elements hierarchically.
-* [d3.pairs](Arrays#d3_pairs) - returns an array of adjacent pairs of elements.
-* [d3.permute](Arrays#d3_permute) - reorder an array of elements according to an array of indexes.
-* [d3.quantile](Arrays#d3_quantile) - compute a quantile for a sorted array of numbers.
-* [d3.range](Arrays#d3_range) - generate a range of numeric values.
-* [d3.set](Arrays#d3_set) - a shim for ES6 sets, since objects are not hashes!
-* [d3.shuffle](Arrays#d3_shuffle) - randomize the order of an array.
-* [d3.sum](Arrays#d3_sum) - compute the sum of an array of numbers.
-* [d3.transpose](Arrays#d3_transpose) - transpose an array of arrays.
-* [d3.values](Arrays#d3_values) - list the values of an associated array.
-* [d3.variance](Arrays#d3_variance) - compute the variance of an array of numbers.
-* [d3.zip](Arrays#d3_zip) - transpose a variable number of arrays.
-* [map.empty](Arrays#map_empty) - returns false if the map has at least one entry.
-* [map.entries](Arrays#map_entries) - returns the map’s array of entries (key-values objects).
-* [map.forEach](Arrays#map_forEach) - calls the specified function for each entry in the map.
-* [map.get](Arrays#map_get) - returns the value for the specified key.
-* [map.has](Arrays#map_has) - returns true if the map contains the specified key.
-* [map.keys](Arrays#map_keys) - returns the map’s array of keys.
-* [map.remove](Arrays#map_remove) - removes the entry for specified key.
-* [map.set](Arrays#map_set) - sets the value for the specified key.
-* [map.size](Arrays#map_size) - returns the number of entries in the map.
-* [map.values](Arrays#map_values) - returns the map’s array of values.
-* [nest.entries](Arrays#nest_entries) - evaluate the nest operator, returning an array of key-values tuples.
-* [nest.key](Arrays#nest_key) - add a level to the nest hierarchy.
-* [nest.map](Arrays#nest_map) - evaluate the nest operator, returning an associative array.
-* [nest.rollup](Arrays#nest_rollup) - specify a rollup function for leaf values.
-* [nest.sortKeys](Arrays#nest_sortKeys) - sort the current nest level by key.
-* [nest.sortValues](Arrays#nest_sortValues) - sort the leaf nest level by value.
-* [set.add](Arrays#set_add) - adds the specified value.
-* [set.empty](Arrays#set_empty) - returns true if the set has at least one value.
-* [set.forEach](Arrays#set_forEach) - calls the specified function for each value in the set.
-* [set.has](Arrays#set_has) - returns true if the set contains the specified value.
-* [set.remove](Arrays#set_remove) - removes the specified value.
-* [set.size](Arrays#set_size) - returns the number of values in the set.
-* [set.values](Arrays#set_values) - returns the set’s array of values.
-
-### [Math](Math)
-
-* [d3.random.bates](Math#random_bates) - generate a random number with a Bates distribution.
-* [d3.random.irwinHall](Math#random_irwinHall) - generate a random number with an Irwin–Hall distribution.
-* [d3.random.logNormal](Math#random_logNormal) - generate a random number with a log-normal distribution.
-* [d3.random.normal](Math#random_normal) - generate a random number with a normal distribution.
-* [d3.transform](Math#d3_transform) - compute the standard form of a 2D matrix transform.
-
-### [Loading External Resources](Requests)
-
-* [d3.csv](CSV) - request a comma-separated values (CSV) file.
-* [d3.html](Requests#d3_html) - request an HTML document fragment.
-* [d3.json](Requests#d3_json) - request a JSON blob.
-* [d3.text](Requests#d3_text) - request a text file.
-* [d3.tsv](CSV#tsv) - request a tab-separated values (TSV) file.
-* [d3.xhr](Requests#d3_xhr) - request a resource using XMLHttpRequest.
-* [d3.xml](Requests#d3_xml) - request an XML document fragment.
-* [xhr.abort](Requests#abort) - abort an outstanding request.
-* [xhr.get](Requests#get) - issue a GET request.
-* [xhr.header](Requests#header) - set a request header.
-* [xhr.mimeType](Requests#mimeType) - set the Accept request header and override the response MIME type.
-* [xhr.on](Requests#on) - add an event listener for "progress", "load" or "error" events.
-* [xhr.post](Requests#post) - issue a POST request.
-* [xhr.response](Requests#response) - set a response mapping function.
-* [xhr.send](Requests#send) - issue a request with the specified method and data.
-
-### [String Formatting](Formatting)
-
-* [d3.format](Formatting#d3_format) - format a number as a string.
-* [d3.formatPrefix](Formatting#d3_formatPrefix) - returns the [SI prefix](http://en.wikipedia.org/wiki/Metric_prefix) for the specified value and precision.
-* [d3.requote](Formatting#d3_requote) - quote a string for use in a regular expression.
-* [d3.round](Formatting#d3_round) - rounds a value to some digits after the decimal point.
-
-### [CSV Formatting (d3.csv)](CSV)
-
-* [d3.csv.formatRows](CSV#formatRows) - format an array of tuples into a CSV string.
-* [d3.csv.format](CSV#format) - format an array of objects into a CSV string.
-* [d3.csv.parseRows](CSV#parseRows) - parse a CSV string into tuples, ignoring the header row.
-* [d3.csv.parse](CSV#parse) - parse a CSV string into objects using the header row.
-* [d3.csv](CSV#csv) - request a comma-separated values (CSV) file.
-* [d3.dsv](CSV#dsv) - create a parser/formatter for the specified delimiter and mime type.
-* [d3.tsv.formatRows](CSV#tsv_formatRows) - format an array of tuples into a TSV string.
-* [d3.tsv.format](CSV#tsv_format) - format an array of objects into a TSV string.
-* [d3.tsv.parseRows](CSV#tsv_parseRows) - parse a TSV string into tuples, ignoring the header row.
-* [d3.tsv.parse](CSV#tsv_parse) - parse a TSV string into objects using the header row.
-* [d3.tsv](CSV#tsv) - request a tab-separated values (TSV) file.
-
-### [Localization](Localization)
-
-* [d3.locale](Localization#d3_locale) - create a new locale using the specified strings.
-* [locale.numberFormat](Localization#locale_numberFormat) - create a new number formatter.
-* [locale.timeFormat](Localization#locale_timeFormat) - create a new time formatter / parser.
-
-### [Colors](Colors)
-
-* [d3.hcl](Colors#d3_hcl) - specify a color in HCL space.
-* [d3.hsl](Colors#d3_hsl) - specify a color in HSL space.
-* [d3.lab](Colors#d3_lab) - specify a color in L\*a\*b\* space.
-* [d3.rgb](Colors#d3_rgb) - specify a color in RGB space.
-* [hcl.brighter](Colors#hcl_brighter) - increase lightness by some exponential factor (gamma).
-* [hcl.darker](Colors#hcl_darker) - decrease lightness by some exponential factor (gamma).
-* [hcl.rgb](Colors#hcl_rgb) - convert from HCL to RGB.
-* [hcl.toString](Colors#hcl_toString) - convert an HCL color to a string.
-* [hsl.brighter](Colors#hsl_brighter) - increase lightness by some exponential factor (gamma).
-* [hsl.darker](Colors#hsl_darker) - decrease lightness by some exponential factor (gamma).
-* [hsl.rgb](Colors#hsl_rgb) - convert from HSL to RGB.
-* [hsl.toString](Colors#hsl_toString) - convert an HSL color to a string.
-* [lab.brighter](Colors#lab_brighter) - increase lightness by some exponential factor (gamma).
-* [lab.darker](Colors#lab_darker) - decrease lightness by some exponential factor (gamma).
-* [lab.rgb](Colors#lab_rgb) - convert from L\*a\*b\* to RGB.
-* [lab.toString](Colors#lab_toString) - convert a L\*a\*b\* color to a string.
-* [rgb.brighter](Colors#rgb_brighter) - increase RGB channels by some exponential factor (gamma).
-* [rgb.darker](Colors#rgb_darker) - decrease RGB channels by some exponential factor (gamma).
-* [rgb.hsl](Colors#rgb_hsl) - convert from RGB to HSL.
-* [rgb.toString](Colors#rgb_toString) - convert an RGB color to a string.
-
-### [Namespaces](Namespaces)
-
-* [d3.ns.prefix](Namespaces#prefix) - access or extend known XML namespaces.
-* [d3.ns.qualify](Namespaces#qualify) - qualify a prefixed name, such as "xlink:href".
-
-### [Internals](Internals)
-
-* [d3.dispatch](Internals#d3_dispatch) - create a custom event dispatcher.
-* [d3.functor](Internals#functor) - create a function that returns a constant.
-* [d3.rebind](Internals#rebind) - rebind an inherited getter/setter method to a subclass.
-* [dispatch.on](Internals#dispatch_on) - register or unregister an event listener.
-* [dispatch.type](Internals#_dispatch) - dispatch an event to registered listeners.
-
-## [d3.scale (Scales)](Scales)
-
-### [Quantitative](Quantitative-Scales#quantitative)
-
-* [d3.scale.identity](Quantitative-Scales#identity) - construct a linear identity scale.
-* [d3.scale.linear](Quantitative-Scales#linear) - construct a linear quantitative scale.
-* [d3.scale.log](Quantitative-Scales#log) - construct a quantitative scale with an logarithmic transform.
-* [d3.scale.pow](Quantitative-Scales#pow) - construct a quantitative scale with an exponential transform.
-* [d3.scale.quantile](Quantitative-Scales#quantile) - construct a quantitative scale mapping to quantiles.
-* [d3.scale.quantize](Quantitative-Scales#quantize) - construct a linear quantitative scale with a discrete output range.
-* [d3.scale.sqrt](Quantitative-Scales#sqrt) - construct a quantitative scale with a square root transform.
-* [d3.scale.threshold](Quantitative-Scales#threshold) - construct a threshold scale with a discrete output range.
-* [identity.copy](Quantitative-Scales#identity_copy) - create a new scale from an existing scale.
-* [identity.domain](Quantitative-Scales#identity_domain) - get or set the scale's domain and range.
-* [identity.invert](Quantitative-Scales#_identity) - equivalent to identity; the identity function.
-* [identity.range](Quantitative-Scales#identity_domain) - equivalent to identity.domain.
-* [identity.tickFormat](Quantitative-Scales#identity_tickFormat) - get a formatter for displaying tick values.
-* [identity.ticks](Quantitative-Scales#identity_ticks) - get representative values from the domain.
-* [identity](Quantitative-Scales#_identity) - the identity function.
-* [linear.clamp](Quantitative-Scales#linear_clamp) - enable or disable clamping of the output range.
-* [linear.copy](Quantitative-Scales#linear_copy) - create a new scale from an existing scale.
-* [linear.domain](Quantitative-Scales#linear_domain) - get or set the scale's input domain.
-* [linear.interpolate](Quantitative-Scales#linear_interpolate) - get or set the scale's output interpolator.
-* [linear.invert](Quantitative-Scales#linear_invert) - get the domain value corresponding to a given range value.
-* [linear.nice](Quantitative-Scales#linear_nice) - extend the scale domain to nice round numbers.
-* [linear.rangeRound](Quantitative-Scales#linear_rangeRound) - set the scale's output range, and enable rounding.
-* [linear.range](Quantitative-Scales#linear_range) - get or set the scale's output range.
-* [linear.tickFormat](Quantitative-Scales#linear_tickFormat) - get a formatter for displaying tick values.
-* [linear.ticks](Quantitative-Scales#linear_ticks) - get representative values from the input domain.
-* [linear](Quantitative-Scales#_linear) - get the range value corresponding to a given domain value.
-* [log.clamp](Quantitative-Scales#log_clamp) - enable or disable clamping of the output range.
-* [log.copy](Quantitative-Scales#log_copy) - create a new scale from an existing scale.
-* [log.domain](Quantitative-Scales#log_domain) - get or set the scale's input domain.
-* [log.interpolate](Quantitative-Scales#log_interpolate) - get or set the scale's output interpolator.
-* [log.invert](Quantitative-Scales#log_invert) - get the domain value corresponding to a given range value.
-* [log.nice](Quantitative-Scales#log_nice) - extend the scale domain to nice powers of ten.
-* [log.rangeRound](Quantitative-Scales#log_rangeRound) - set the scale's output range, and enable rounding.
-* [log.range](Quantitative-Scales#log_range) - get or set the scale's output range.
-* [log.tickFormat](Quantitative-Scales#log_tickFormat) - get a formatter for displaying tick values.
-* [log.ticks](Quantitative-Scales#log_ticks) - get representative values from the input domain.
-* [log](Quantitative-Scales#_log) - get the range value corresponding to a given domain value.
-* [pow.clamp](Quantitative-Scales#pow_clamp) - enable or disable clamping of the output range.
-* [pow.copy](Quantitative-Scales#pow_copy) - create a new scale from an existing scale.
-* [pow.domain](Quantitative-Scales#pow_domain) - get or set the scale's input domain.
-* [pow.exponent](Quantitative-Scales#pow_exponent) - get or set the exponent power.
-* [pow.interpolate](Quantitative-Scales#pow_interpolate) - get or set the scale's output interpolator.
-* [pow.invert](Quantitative-Scales#pow_invert) - get the domain value corresponding to a given range value.
-* [pow.nice](Quantitative-Scales#pow_nice) - extend the scale domain to nice round numbers.
-* [pow.rangeRound](Quantitative-Scales#pow_rangeRound) - set the scale's output range, and enable rounding.
-* [pow.range](Quantitative-Scales#pow_range) - get or set the scale's output range.
-* [pow.tickFormat](Quantitative-Scales#pow_tickFormat) - get a formatter for displaying tick values.
-* [pow.ticks](Quantitative-Scales#pow_ticks) - get representative values from the input domain.
-* [pow](Quantitative-Scales#_pow) - get the range value corresponding to a given domain value.
-* [quantile.copy](Quantitative-Scales#quantile_copy) - create a new scale from an existing scale.
-* [quantile.domain](Quantitative-Scales#quantile_domain) - get or set the scale's input domain (as discrete values).
-* [quantile.invertExtent](Quantitative-Scales#quantile_invertExtent) - get the domain values for the specified range value.
-* [quantile.quantiles](Quantitative-Scales#quantile_quantiles) - get the scale's quantile bin thresholds.
-* [quantile.range](Quantitative-Scales#quantile_range) - get or set the scale's output range (as discrete values).
-* [quantile](Quantitative-Scales#_quantile) - get the range value corresponding to a given domain value.
-* [quantize.copy](Quantitative-Scales#quantize_copy) - create a new scale from an existing scale.
-* [quantize.domain](Quantitative-Scales#quantize_domain) - get or set the scale's input domain.
-* [quantize.invertExtent](Quantitative-Scales#quantize_invertExtent) - get the domain values for the specified range value.
-* [quantize.range](Quantitative-Scales#quantize_range) - get or set the scale's output range (as discrete values).
-* [quantize](Quantitative-Scales#_quantize) - get the range value corresponding to a given domain value.
-* [threshold.copy](Quantitative-Scales#threshold_copy) - create a new scale from an existing scale.
-* [threshold.domain](Quantitative-Scales#threshold_domain) - get or set the scale's input domain.
-* [threshold.invertExtent](Quantitative-Scales#threshold_invertExtent) - get the domain values for the specified range value.
-* [threshold.range](Quantitative-Scales#threshold_range) - get or set the scale's output range (as discrete values).
-* [threshold](Quantitative-Scales#_threshold) - get the range value corresponding to a given domain value.
-
-### [Ordinal](Ordinal-Scales#ordinal)
-
-* [d3.scale.category10](Ordinal-Scales#category10) - construct an ordinal scale with ten categorical colors.
-* [d3.scale.category20b](Ordinal-Scales#category20b) - construct an ordinal scale with twenty categorical colors.
-* [d3.scale.category20c](Ordinal-Scales#category20c) - construct an ordinal scale with twenty categorical colors.
-* [d3.scale.category20](Ordinal-Scales#category20) - construct an ordinal scale with twenty categorical colors.
-* [d3.scale.ordinal](Ordinal-Scales#ordinal) - construct an ordinal scale.
-* [ordinal.copy](Ordinal-Scales#ordinal_copy) - create a new scale from an existing scale.
-* [ordinal.domain](Ordinal-Scales#ordinal_domain) - get or set the scale's input domain.
-* [ordinal.rangeBands](Ordinal-Scales#ordinal_rangeBands) - divide a continuous output range for discrete bands.
-* [ordinal.rangeBand](Ordinal-Scales#ordinal_rangeBand) - get the discrete range band width.
-* [ordinal.rangeExtent](Ordinal-Scales#ordinal_rangeExtent) - get the minimum and maximum values of the output range.
-* [ordinal.rangePoints](Ordinal-Scales#ordinal_rangePoints) - divide a continuous output range for discrete points.
-* [ordinal.rangeRoundBands](Ordinal-Scales#ordinal_rangeRoundBands) - divide a continuous output range for discrete bands.
-* [ordinal.rangeRoundPoints](Ordinal-Scales#ordinal_rangeRoundPoints) - divide a continuous output range for discrete points.
-* [ordinal.range](Ordinal-Scales#ordinal_range) - get or set the scale's output range.
-* [ordinal](Ordinal-Scales#_ordinal) - get the range value corresponding to a given domain value.
-
-## [d3.svg (SVG)](SVG)
-
-### [Shapes](SVG-Shapes)
-
-* [arc.centroid](SVG-Shapes#arc_centroid) - compute the arc centroid.
-* [arc.cornerRadius](SVG-Shapes#arc_cornerRadius) - get or set the corner radius accessor.
-* [arc.endAngle](SVG-Shapes#arc_endAngle) - get or set the end angle accessor.
-* [arc.innerRadius](SVG-Shapes#arc_innerRadius) - get or set the inner radius accessor.
-* [arc.outerRadius](SVG-Shapes#arc_outerRadius) - get or set the outer radius accessor.
-* [arc.padAngle](SVG-Shapes#arc_padAngle) - get or set the pad angle accessor.
-* [arc.padRadius](SVG-Shapes#arc_padRadius) - get or set the pad radius accessor.
-* [arc.startAngle](SVG-Shapes#arc_startAngle) - get or set the start angle accessor.
-* [arc](SVG-Shapes#_arc) - generate a solid arc, as in a pie or donut chart.
-* [area.angle](SVG-Shapes#area_radial_angle) - get or set the *angle* accessors.
-* [area.defined](SVG-Shapes#area_defined) - control whether the area is defined at a given point.
-* [area.defined](SVG-Shapes#area_radial_defined) - control whether the area is defined at a given point.
-* [area.endAngle](SVG-Shapes#area_radial_endAngle) - get or set the *angle* (topline) accessor.
-* [area.innerRadius](SVG-Shapes#area_radial_innerRadius) - get or set the inner *radius* (baseline) accessor.
-* [area.interpolate](SVG-Shapes#area_interpolate) - get or set the interpolation mode.
-* [area.outerRadius](SVG-Shapes#area_radial_outerRadius) - get or set the outer *radius* (topline) accessor.
-* [area.radius](SVG-Shapes#area_radial_radius) - get or set the *radius* accessors.
-* [area.startAngle](SVG-Shapes#area_radial_startAngle) - get or set the *angle* (baseline) accessor.
-* [area.tension](SVG-Shapes#area_tension) - get or set the cardinal spline tension.
-* [area.x0](SVG-Shapes#area_x0) - get or set the *x0*-coordinate (baseline) accessor.
-* [area.x1](SVG-Shapes#area_x1) - get or set the *x1*-coordinate (topline) accessor.
-* [area.x](SVG-Shapes#area_x) - get or set the *x*-coordinate accessors.
-* [area.y0](SVG-Shapes#area_y0) - get or set the *y0*-coordinate (baseline) accessor.
-* [area.y1](SVG-Shapes#area_y1) - get or set the *y1*-coordinate (topline) accessor.
-* [area.y](SVG-Shapes#area_y) - get or set the *y*-coordinate accessors.
-* [area](SVG-Shapes#_area) - generate a piecewise linear area, as in an area chart.
-* [area](SVG-Shapes#_area_radial) - generate a piecewise linear area, as in a polar area chart.
-* [chord.endAngle](SVG-Shapes#chord_endAngle) - get or set the arc end angle accessor.
-* [chord.radius](SVG-Shapes#chord_radius) - get or set the arc radius accessor.
-* [chord.source](SVG-Shapes#chord_source) - get or set the source arc accessor.
-* [chord.startAngle](SVG-Shapes#chord_startAngle) - get or set the arc start angle accessor.
-* [chord.target](SVG-Shapes#chord_target) - get or set the target arc accessor.
-* [chord](SVG-Shapes#_chord) - generate a quadratic Bézier connecting two arcs, as in a chord diagram.
-* [d3.svg.arc](SVG-Shapes#arc) - create a new arc generator.
-* [d3.svg.area.radial](SVG-Shapes#area_radial) - create a new area generator.
-* [d3.svg.area](SVG-Shapes#area) - create a new area generator.
-* [d3.svg.chord](SVG-Shapes#chord) - create a new chord generator.
-* [d3.svg.diagonal.radial](SVG-Shapes#diagonal_radial) - create a new diagonal generator.
-* [d3.svg.diagonal](SVG-Shapes#diagonal) - create a new diagonal generator.
-* [d3.svg.line.radial](SVG-Shapes#line_radial) - create a new radial line generator.
-* [d3.svg.line](SVG-Shapes#line) - create a new line generator.
-* [d3.svg.symbolTypes](SVG-Shapes#symbolTypes) - the array of supported symbol types.
-* [d3.svg.symbol](SVG-Shapes#symbol) - create a new symbol generator.
-* [diagonal.projection](SVG-Shapes#diagonal_projection) - get or set an optional point transform.
-* [diagonal.source](SVG-Shapes#diagonal_source) - get or set the source point accessor.
-* [diagonal.target](SVG-Shapes#diagonal_target) - get or set the target point accessor.
-* [diagonal](SVG-Shapes#_diagonal) - generate a two-dimensional Bézier connector, as in a node-link diagram.
-* [diagonal](SVG-Shapes#_diagonal_radial) - generate a two-dimensional Bézier connector, as in a node-link diagram.
-* [line.angle](SVG-Shapes#line_radial_angle) - get or set the *angle* accessor.
-* [line.defined](SVG-Shapes#line_defined) - control whether the line is defined at a given point.
-* [line.defined](SVG-Shapes#line_radial_defined) - control whether the line is defined at a given point.
-* [line.interpolate](SVG-Shapes#line_interpolate) - get or set the interpolation mode.
-* [line.interpolate](SVG-Shapes#line_radial_interpolate) - get or set the interpolation mode.
-* [line.radius](SVG-Shapes#line_radial_radius) - get or set the *radius* accessor.
-* [line.tension](SVG-Shapes#line_radial_tension) - get or set the cardinal spline tension.
-* [line.tension](SVG-Shapes#line_tension) - get or set the cardinal spline tension.
-* [line.x](SVG-Shapes#line_x) - get or set the *x*-coordinate accessor.
-* [line.y](SVG-Shapes#line_y) - get or set the *y*-coordinate accessor.
-* [line](SVG-Shapes#_line) - generate a piecewise linear curve, as in a line chart.
-* [line](SVG-Shapes#_line_radial) - generate a piecewise linear curve, as in a polar line chart.
-* [symbol.size](SVG-Shapes#symbol_size) - get or set the symbol size (in square pixels) accessor.
-* [symbol.type](SVG-Shapes#symbol_type) - get or set the symbol type accessor.
-* [symbol](SVG-Shapes#_symbol) - generate categorical symbols, as in a scatterplot.
-
-### [Axes](SVG-Axes)
-
-* [axis.innerTickSize](SVG-Axes#innerTickSize) - specify the size of inner ticks.
-* [axis.orient](SVG-Axes#orient) - get or set the axis orientation.
-* [axis.outerTickSize](SVG-Axes#outerTickSize) - specify the size of outer ticks.
-* [axis.scale](SVG-Axes#scale) - get or set the axis scale.
-* [axis.tickFormat](SVG-Axes#tickFormat) - override the tick formatting for labels.
-* [axis.tickPadding](SVG-Axes#tickPadding) - specify padding between ticks and tick labels.
-* [axis.tickSize](SVG-Axes#tickSize) - specify the size of major, minor and end ticks.
-* [axis.ticks](SVG-Axes#ticks) - control how ticks are generated for the axis.
-* [axis.tickValues](SVG-Axes#tickValues) - specify tick values explicitly.
-* [axis](SVG-Axes#_axis) - creates or updates an axis for the given selection or transition.
-* [d3.svg.axis](SVG-Axes#axis) - create a new axis generator.
-
-### [Controls](SVG-Controls)
-
-* [brush.clear](SVG-Controls#brush_clear) - reset the brush extent.
-* [brush.empty](SVG-Controls#brush_empty) - whether or not the brush extent is empty.
-* [brush.event](SVG-Controls#brush_event) - dispatch brush events after setting the extent.
-* [brush.extent](SVG-Controls#brush_extent) - the brush’s extent in zero, one or two dimensions.
-* [brush.on](SVG-Controls#brush_on) - listeners for when the brush is moved.
-* [brush.x](SVG-Controls#brush_x) - the brush’s <i>x</i>-scale, for horizontal brushing.
-* [brush.y](SVG-Controls#brush_y) - the brush’s <i>y</i>-scale, for vertical brushing.
-* [brush](SVG-Controls#_brush) - apply a brush to the given selection or transition.
-* [d3.svg.brush](SVG-Controls#brush) - click and drag to select one- or two-dimensional regions.
-
-## [d3.time (Time)](Time)
-
-### [Time Formatting](Time-Formatting)
-
-* [d3.time.format.iso](Time-Formatting#format_iso) - the ISO 8601 UTC time formatter.
-* [d3.time.format.multi](Time-Formatting#format_multi) - create a new local multi-resolution time formatter.
-* [d3.time.format.utc](Time-Formatting#format_utc) - create a new UTC time formatter for a given specifier.
-* [d3.time.format](Time-Formatting#format) - create a new local time formatter for a given specifier.
-* [format.parse](Time-Formatting#parse) - parse a string into a date.
-* [format](Time-Formatting#_format) - format a date into a string.
-
-### [Time Scales](Time-Scales)
-
-* [d3.time.scale](Time-Scales#scale) - construct a linear time scale.
-* [scale.clamp](Time-Scales#clamp) - enable or disable clamping of the output range.
-* [scale.copy](Time-Scales#copy) - create a new scale from an existing scale.
-* [scale.domain](Time-Scales#domain) - get or set the scale's input domain.
-* [scale.interpolate](Time-Scales#interpolate) - get or set the scale's output interpolator.
-* [scale.invert](Time-Scales#invert) - get the domain value corresponding to a given range value.
-* [scale.nice](Time-Scales#nice) - extend the scale domain to nice round numbers.
-* [scale.rangeRound](Time-Scales#rangeRound) - set the scale's output range, and enable rounding.
-* [scale.range](Time-Scales#range) - get or set the scale's output range.
-* [scale.tickFormat](Time-Scales#tickFormat) - get a formatter for displaying tick values.
-* [scale.ticks](Time-Scales#ticks) - get representative values from the input domain.
-* [scale](Time-Scales#_scale) - get the range value corresponding to a given domain value.
-
-### [Time Intervals](Time-Intervals)
-
-* [d3.time.dayOfYear](Time-Intervals#dayOfYear) - computes the day number.
-* [d3.time.days](Time-Intervals#day) - alias for day.range.
-* [d3.time.day](Time-Intervals#day) - every day (12:00 AM).
-* [d3.time.fridayOfYear](Time-Intervals#fridayOfYear) - computes the friday-based week number.
-* [d3.time.fridays](Time-Intervals#fridays) - alias for friday.range.
-* [d3.time.friday](Time-Intervals#friday) - every Friday (e.g., February 5, 12:00 AM).
-* [d3.time.hours](Time-Intervals#hours) - alias for hour.range.
-* [d3.time.hour](Time-Intervals#hour) - every hour (e.g., 1:00 AM).
-* [d3.time.interval](Time-Intervals#interval) - a time interval in local time.
-* [d3.time.minutes](Time-Intervals#minutes) - alias for minute.range.
-* [d3.time.minute](Time-Intervals#minute) - every minute (e.g., 1:02 AM).
-* [d3.time.mondayOfYear](Time-Intervals#mondayOfYear) - computes the monday-based week number.
-* [d3.time.mondays](Time-Intervals#mondays) - alias for monday.range.
-* [d3.time.monday](Time-Intervals#monday) - every Monday (e.g., February 5, 12:00 AM).
-* [d3.time.months](Time-Intervals#months) - alias for month.range.
-* [d3.time.month](Time-Intervals#month) - every month (e.g., February 1, 12:00 AM).
-* [d3.time.saturdayOfYear](Time-Intervals#saturdayOfYear) - computes the saturday-based week number.
-* [d3.time.saturdays](Time-Intervals#saturdays) - alias for saturday.range.
-* [d3.time.saturday](Time-Intervals#saturday) - every Saturday (e.g., February 5, 12:00 AM).
-* [d3.time.seconds](Time-Intervals#seconds) - alias for second.range.
-* [d3.time.second](Time-Intervals#second) - every second (e.g., 1:02:03 AM).
-* [d3.time.sundayOfYear](Time-Intervals#sundayOfYear) - computes the sunday-based week number.
-* [d3.time.sundays](Time-Intervals#sundays) - alias for sunday.range.
-* [d3.time.sunday](Time-Intervals#sunday) - every Sunday (e.g., February 5, 12:00 AM).
-* [d3.time.thursdayOfYear](Time-Intervals#thursdayOfYear) - computes the thursday-based week number.
-* [d3.time.thursdays](Time-Intervals#thursdays) - alias for thursday.range.
-* [d3.time.thursday](Time-Intervals#thursday) - every Thursday (e.g., February 5, 12:00 AM).
-* [d3.time.tuesdayOfYear](Time-Intervals#tuesdayOfYear) - computes the tuesday-based week number.
-* [d3.time.tuesdays](Time-Intervals#tuesdays) - alias for tuesday.range.
-* [d3.time.tuesday](Time-Intervals#tuesday) - every Tuesday (e.g., February 5, 12:00 AM).
-* [d3.time.wednesdayOfYear](Time-Intervals#tuesdayOfYear) - computes the wednesday-based week number.
-* [d3.time.wednesdays](Time-Intervals#wednesdays) - alias for wednesday.range.
-* [d3.time.wednesday](Time-Intervals#wednesday) - every Wednesday (e.g., February 5, 12:00 AM).
-* [d3.time.weekOfYear](Time-Intervals#weekOfYear) - alias for sundayOfYear.
-* [d3.time.weeks](Time-Intervals#weeks) - alias for sunday.range.
-* [d3.time.week](Time-Intervals#week) - alias for sunday.
-* [d3.time.years](Time-Intervals#years) - alias for year.range.
-* [d3.time.year](Time-Intervals#year) - every year (e.g., January 1, 12:00 AM).
-* [interval.ceil](Time-Intervals#interval_ceil) - rounds up to the nearest interval.
-* [interval.floor](Time-Intervals#interval_floor) - rounds down to the nearest interval.
-* [interval.offset](Time-Intervals#interval_offset) - returns a date offset by some interval.
-* [interval.range](Time-Intervals#interval_range) - returns dates within the specified range.
-* [interval.round](Time-Intervals#interval_round) - rounds up or down to the nearest interval.
-* [interval.utc](Time-Intervals#interval_utc) - returns the UTC-equivalent time interval.
-* [interval](Time-Intervals#_interval) - alias for interval.floor.
-
-## [d3.layout (Layouts)](Layouts)
-
-### [Bundle](Bundle-Layout)
-
-* [bundle](Bundle-Layout#_bundle) - apply Holten's *hierarchical bundling* algorithm to edges.
-* [d3.layout.bundle](Bundle-Layout#bundle) - construct a new default bundle layout.
-
-### [Chord](Chord-Layout)
-
-* [chord.chords](Chord-Layout#chords) - retrieve the computed chord angles.
-* [chord.groups](Chord-Layout#groups) - retrieve the computed group angles.
-* [chord.matrix](Chord-Layout#matrix) - get or set the matrix data backing the layout.
-* [chord.padding](Chord-Layout#padding) - get or set the angular padding between chord segments.
-* [chord.sortChords](Chord-Layout#sortChords) - get or set the comparator function for chords (z-order).
-* [chord.sortGroups](Chord-Layout#sortGroups) - get or set the comparator function for groups.
-* [chord.sortSubgroups](Chord-Layout#sortSubgroups) - get or set the comparator function for subgroups.
-* [d3.layout.chord](Chord-Layout#chord) - produce a chord diagram from a matrix of relationships.
-
-### [Cluster](Cluster-Layout)
-
-* [cluster.children](Cluster-Layout#children) - get or set the accessor function for child nodes.
-* [cluster.links](Cluster-Layout#links) - compute the parent-child links between tree nodes.
-* [cluster.nodeSize](Cluster-Layout#nodeSize) - specify a fixed size for each node.
-* [cluster.nodes](Cluster-Layout#nodes) - compute the cluster layout and return the array of nodes.
-* [cluster.separation](Cluster-Layout#separation) - get or set the spacing function between neighboring nodes.
-* [cluster.size](Cluster-Layout#size) - get or set the layout size in *x* and *y*.
-* [cluster.sort](Cluster-Layout#sort) - get or set the comparator function for sibling nodes.
-* [cluster](Cluster-Layout#_cluster) - alias for cluster.nodes.
-* [d3.layout.cluster](Cluster-Layout#cluster) - cluster entities into a dendrogram.
-
-### [Force](Force-Layout)
-
-* [d3.layout.force](Force-Layout#force) - position linked nodes using physical simulation.
-* [force.alpha](Force-Layout#alpha) - get or set the layout's cooling parameter.
-* [force.chargeDistance](Force-Layout#chargeDistance) - get or set the maximum charge distance.
-* [force.charge](Force-Layout#charge) - get or set the charge strength.
-* [force.drag](Force-Layout#drag) - bind a behavior to nodes to allow interactive dragging.
-* [force.friction](Force-Layout#friction) - get or set the friction coefficient.
-* [force.gravity](Force-Layout#gravity) - get or set the gravity strength.
-* [force.linkDistance](Force-Layout#linkDistance) - get or set the link distance.
-* [force.linkStrength](Force-Layout#linkStrength) - get or set the link strength.
-* [force.links](Force-Layout#links) - get or set the array of links between nodes.
-* [force.nodes](Force-Layout#nodes) - get or set the array of nodes to layout.
-* [force.on](Force-Layout#on) - listen to updates in the computed layout positions.
-* [force.resume](Force-Layout#resume) - reheat the cooling parameter and restart simulation.
-* [force.size](Force-Layout#size) - get or set the layout size in *x* and *y*.
-* [force.start](Force-Layout#start) - start or restart the simulation when the nodes change.
-* [force.stop](Force-Layout#stop) - immediately terminate the simulation.
-* [force.theta](Force-Layout#theta) - get or set the accuracy of the charge interaction.
-* [force.tick](Force-Layout#tick) - run the layout simulation one step.
-
-### [Hierarchy](Hierarchy-Layout)
-
-* [d3.layout.hierarchy](Hierarchy-Layout#hierarchy) - derive a custom hierarchical layout implementation.
-* [hierarchy.children](Hierarchy-Layout#children) - get or set the accessor function for child nodes.
-* [hierarchy.links](Hierarchy-Layout#links) - compute the parent-child links between tree nodes.
-* [hierarchy.nodes](Hierarchy-Layout#nodes) - compute the layout and return the array of nodes.
-* [hierarchy.revalue](Hierarchy-Layout#revalue) - recompute the hierarchy values.
-* [hierarchy.sort](Hierarchy-Layout#sort) - get or set the comparator function for sibling nodes.
-* [hierarchy.value](Hierarchy-Layout#value) - get or set the value accessor function.
-* [hierarchy](Hierarchy-Layout#_hierarchy) - alias for hierarchy.nodes.
-
-### [Histogram](Histogram-Layout)
-
-* [d3.layout.histogram](Histogram-Layout#histogram) - construct a new default histogram layout.
-* [histogram.bins](Histogram-Layout#bins) - specify how values are organized into bins.
-* [histogram.frequency](Histogram-Layout#frequency) - compute the distribution as counts or probabilities.
-* [histogram.range](Histogram-Layout#range) - get or set the considered value range.
-* [histogram.value](Histogram-Layout#value) - get or set the value accessor function.
-* [histogram](Histogram-Layout#_histogram) - compute the distribution of data using quantized bins.
-
-### [Pack](Pack-Layout)
-
-* [d3.layout.pack](Pack-Layout#pack) - produce a hierarchical layout using recursive circle-packing.
-* [pack.children](Pack-Layout#children) - get or set the children accessor function.
-* [pack.links](Pack-Layout#links) - compute the parent-child links between tree nodes.
-* [pack.nodes](Pack-Layout#nodes) - compute the pack layout and return the array of nodes.
-* [pack.padding](Pack-Layout#padding) - specify the layout padding in (approximate) pixels.
-* [pack.radius](Pack-Layout#radius) - specify the node radius, rather than deriving it from value.
-* [pack.size](Pack-Layout#size) - specify the layout size in *x* and *y*.
-* [pack.sort](Pack-Layout#sort) - control the order in which sibling nodes are traversed.
-* [pack.value](Pack-Layout#value) - get or set the value accessor used to size circles.
-* [pack](Pack-Layout#_pack) - alias for pack.nodes.
-
-### [Partition](Partition-Layout)
-
-* [d3.layout.partition](Partition-Layout#partition) - recursively partition a node tree into a sunburst or icicle.
-* [partition.children](Partition-Layout#children) - get or set the children accessor function.
-* [partition.links](Partition-Layout#links) - compute the parent-child links between tree nodes.
-* [partition.nodes](Partition-Layout#nodes) - compute the partition layout and return the array of nodes.
-* [partition.size](Partition-Layout#size) - specify the layout size in *x* and *y*.
-* [partition.sort](Partition-Layout#sort) - control the order in which sibling nodes are traversed.
-* [partition.value](Partition-Layout#value) - get or set the value accessor used to size circles.
-* [partition](Partition-Layout#_partition) - alias for partition.nodes.
-
-### [Pie](Pie-Layout)
-
-* [d3.layout.pie](Pie-Layout#pie) - construct a new default pie layout.
-* [pie.endAngle](Pie-Layout#endAngle) - get or set the overall end angle of the pie.
-* [pie.padAngle](Pie-Layout#padAngle) - get or set the pad angle of the pie.
-* [pie.sort](Pie-Layout#sort) - control the clockwise order of pie slices.
-* [pie.startAngle](Pie-Layout#startAngle) - get or set the overall start angle of the pie.
-* [pie.value](Pie-Layout#value) - get or set the value accessor function.
-* [pie](Pie-Layout#_pie) - compute the start and end angles for arcs in a pie or donut chart.
-
-### [Stack](Stack-Layout)
-
-* [d3.layout.stack](Stack-Layout#stack) - construct a new default stack layout.
-* [stack.offset](Stack-Layout#offset) - specify the overall baseline algorithm.
-* [stack.order](Stack-Layout#order) - control the order in which series are stacked.
-* [stack.out](Stack-Layout#out) - get or set the output function for storing the baseline.
-* [stack.values](Stack-Layout#values) - get or set the values accessor function per series.
-* [stack.x](Stack-Layout#x) - get or set the *x*-dimension accessor function.
-* [stack.y](Stack-Layout#y) - get or set the *y*-dimension accessor function.
-* [stack](Stack-Layout#_stack) - compute the baseline for each series in a stacked bar or area chart.
-
-### [Tree](Tree-Layout)
-
-* [d3.layout.tree](Tree-Layout#tree) - position a tree of nodes tidily.
-* [tree.children](Tree-Layout#children) - get or set the children accessor function.
-* [tree.links](Tree-Layout#links) - compute the parent-child links between tree nodes.
-* [tree.nodeSize](Tree-Layout#nodeSize) - specify a fixed size for each node.
-* [tree.nodes](Tree-Layout#nodes) - compute the tree layout and return the array of nodes.
-* [tree.separation](Tree-Layout#separation) - get or set the spacing function between neighboring nodes.
-* [tree.size](Tree-Layout#size) - specify the layout size in *x* and *y*.
-* [tree.sort](Tree-Layout#sort) - control the order in which sibling nodes are traversed.
-* [tree](Tree-Layout#_tree) - alias for tree.nodes.
-
-### [Treemap](Treemap-Layout)
-
-* [d3.layout.treemap](Treemap-Layout#treemap) - use recursive spatial subdivision to display a tree of nodes.
-* [treemap.children](Treemap-Layout#children) - get or set the children accessor function.
-* [treemap.links](Treemap-Layout#links) - compute the parent-child links between tree nodes.
-* [treemap.mode](Treemap-Layout#mode) - change the treemap layout algorithm.
-* [treemap.nodes](Treemap-Layout#nodes) - compute the treemap layout and return the array of nodes.
-* [treemap.padding](Treemap-Layout#padding) - specify the padding between a parent and its children.
-* [treemap.round](Treemap-Layout#round) - enable or disable rounding to exact pixels.
-* [treemap.size](Treemap-Layout#size) - specify the layout size in *x* and *y*.
-* [treemap.sort](Treemap-Layout#sort) - control the order in which sibling nodes are traversed.
-* [treemap.sticky](Treemap-Layout#sticky) - make the layout sticky for stable updates.
-* [treemap.value](Treemap-Layout#value) - get or set the value accessor used to size treemap cells.
-* [treemap](Treemap-Layout#_treemap) - alias for treemap.nodes.
-
-## [d3.geo (Geography)](Geo)
-
-### [Paths](Geo-Paths)
-
-* [circle.angle](Geo-Paths#circle_angle) - specify the angular radius in degrees.
-* [circle.origin](Geo-Paths#circle_origin) - specify the origin in latitude and longitude.
-* [circle.precision](Geo-Paths#circle_precision) - specify the precision of the piecewise circle.
-* [circle](Geo-Paths#_circle) - generate a piecewise circle as a Polygon.
-* [d3.geo.area](Geo-Paths#area) - compute the spherical area of a given feature.
-* [d3.geo.bounds](Geo-Paths#bounds) - compute the latitude-longitude bounding box for a given feature.
-* [d3.geo.centroid](Geo-Paths#centroid) - compute the spherical centroid of a given feature.
-* [d3.geo.circle](Geo-Paths#circle) - create a circle generator.
-* [d3.geo.distance](Geo-Paths#distance) - compute the great-arc distance between two points.
-* [d3.geo.graticule](Geo-Paths#graticule) - create a graticule generator.
-* [d3.geo.interpolate](Geo-Paths#interpolate) - interpolate between two points along a great arc.
-* [d3.geo.length](Geo-Paths#length) - compute the length of a line string or the perimeter of a polygon.
-* [d3.geo.path](Geo-Paths#path) - create a new geographic path generator.
-* [d3.geo.rotation](Geo-Paths#rotation) - create a rotation function for the specified angles [λ, φ, γ].
-* [graticule.extent](Geo-Paths#graticule_extent) - get or set the major & minor extents.
-* [graticule.lines](Geo-Paths#graticule_lines) - generate an array of LineStrings of meridians and parallels.
-* [graticule.majorExtent](Geo-Paths#graticule_majorExtent) - get or set the major extent.
-* [graticule.majorStep](Geo-Paths#graticule_majorStep) - get or set the major step intervals.
-* [graticule.minorExtent](Geo-Paths#graticule_minorExtent) - get or set the minor extent.
-* [graticule.minorStep](Geo-Paths#graticule_minorStep) - get or set the minor step intervals.
-* [graticule.outline](Geo-Paths#graticule_outline) - generate a Polygon of the graticule’s extent.
-* [graticule.precision](Geo-Paths#graticule_precision) - get or set the latitudinal precision.
-* [graticule.step](Geo-Paths#graticule_step) - get or set the major & minor step intervals.
-* [graticule](Geo-Paths#_graticule) - generate a MultiLineString of meridians and parallels.
-* [path.area](Geo-Paths#path_area) - compute the projected area of a given feature.
-* [path.bounds](Geo-Paths#path_bounds) - compute the projected bounds of a given feature.
-* [path.centroid](Geo-Paths#path_centroid) - compute the projected centroid of a given feature.
-* [path.context](Geo-Paths#path_context) - get or set the render context.
-* [path.pointRadius](Geo-Paths#path_pointRadius) - get or set the radius to display point features.
-* [path.projection](Geo-Paths#path_projection) - get or set the geographic projection.
-* [path](Geo-Paths#_path) - project the specified feature and render it to the context.
-* [rotation.invert](Geo-Paths#rotation_invert) - inverse-rotate the given location around the sphere.
-* [rotation](Geo-Paths#_rotation) - rotate the given location around the sphere.
-
-### [Projections](Geo-Projections)
-
-* [albers.parallels](Geo-Projections#albers_parallels) - get or set the projection's two standard parallels.
-* [d3.geo.albersUsa](Geo-Projections#albersUsa) - a composite Albers projection for the United States.
-* [d3.geo.albers](Geo-Projections#albers) - the Albers equal-area conic projection.
-* [d3.geo.azimuthalEqualArea.raw](Geo-Projections#azimuthalEqualArea_raw) - the raw azimuthal equal-area projection.
-* [d3.geo.azimuthalEqualArea](Geo-Projections#azimuthalEqualArea) - the azimuthal equal-area projection.
-* [d3.geo.azimuthalEquidistant.raw](Geo-Projections#azimuthalEquidistant_raw) - the azimuthal equidistant projection.
-* [d3.geo.azimuthalEquidistant](Geo-Projections#azimuthalEquidistant) - the azimuthal equidistant projection.
-* [d3.geo.conicConformal.raw](Geo-Projections#conicConformal_raw) - the raw conic conformal projection.
-* [d3.geo.conicConformal](Geo-Projections#conicConformal) - the conic conformal projection.
-* [d3.geo.conicEqualArea.raw](Geo-Projections#conicEqualArea_raw) the raw conic equal-area (a.k.a. Albers) projection.
-* [d3.geo.conicEqualArea](Geo-Projections#conicEqualArea) the conic equal-area (a.k.a. Albers) projection.
-* [d3.geo.conicEquidistant.raw](Geo-Projections#conicEquidistant_raw) - the raw conic equidistant projection.
-* [d3.geo.conicEquidistant](Geo-Projections#conicEquidistant) - the conic equidistant projection.
-* [d3.geo.equirectangular.raw](Geo-Projections#equirectangular_raw) - the raw equirectangular (plate carrée) projection.
-* [d3.geo.equirectangular](Geo-Projections#equirectangular) - the equirectangular (plate carreé) projection.
-* [d3.geo.gnomonic.raw](Geo-Projections#gnomonic_raw) - the raw gnomonic projection.
-* [d3.geo.gnomonic](Geo-Projections#gnomonic) - the gnomonic projection.
-* [d3.geo.mercator.raw](Geo-Projections#mercator_raw) - the raw Mercator projection.
-* [d3.geo.mercator](Geo-Projections#mercator) - the spherical Mercator projection.
-* [d3.geo.orthographic.raw](Geo-Projections#orthographic_raw) - the raw azimuthal orthographic projection.
-* [d3.geo.orthographic](Geo-Projections#orthographic) - the azimuthal orthographic projection.
-* [d3.geo.projectionMutator](Geo-Projections#projectionMutator) - create a standard projection from a mutable raw projection.
-* [d3.geo.projection](Geo-Projections#projection) - create a standard projection from a raw projection.
-* [d3.geo.stereographic.raw](Geo-Projections#stereographic_raw) - the raw azimuthal stereographic projection.
-* [d3.geo.stereographic](Geo-Projections#stereographic) - the azimuthal stereographic projection.
-* [d3.geo.transverseMercator.raw](Geo-Projections#transverseMercator_raw) - the raw transverse Mercator projection.
-* [projection.center](Geo-Projections#center) - get or set the projection’s center location.
-* [projection.clipAngle](Geo-Projections#clipAngle) - get or set the radius of the projection’s clip circle.
-* [projection.clipExtent](Geo-Projections#clipExtent) - get or set the projection’s viewport clip extent, in pixels.
-* [projection.invert](Geo-Projections#invert) - invert the projection for the specified point.
-* [projection.precision](Geo-Projections#precision) - get or set the precision threshold for adaptive resampling.
-* [projection.rotate](Geo-Projections#rotate) - get or set the projection’s three-axis rotation.
-* [projection.scale](Geo-Projections#scale) - get or set the projection’s scale factor.
-* [projection.stream](Geo-Projections#stream) - wrap the specified stream listener, projecting input geometry.
-* [projection.translate](Geo-Projections#translate) - get or set the projection’s translation position.
-* [projection](Geo-Projections#_projection) - project the specified location.
-
-### [Streams](Geo-Streams)
-
-* [clipExtent.extent](Geo-Streams#clipExtent_extent) - sets the clip extent.
-* [d3.geo.clipExtent](Geo-Streams#clipExtent) - a stream transform that clips geometries to a given axis-aligned rectangle.
-* [d3.geo.stream](Geo-Streams#stream) - convert a GeoJSON object to a geometry stream.
-* [d3.geo.transform](Geo-Streams#transform) - transform streaming geometries.
-* [stream.lineEnd](Geo-Streams#stream_lineEnd) - indicate the end of a line or ring.
-* [stream.lineStart](Geo-Streams#stream_lineStart) - indicate the start of a line or ring.
-* [stream.point](Geo-Streams#stream_point) - indicate an *x*, *y* (and optionally *z*) coordinate.
-* [stream.polygonEnd](Geo-Streams#stream_polygonEnd) - indicate the end of a polygon.
-* [stream.polygonStart](Geo-Streams#stream_polygonStart) - indicate the start of a polygon.
-* [stream.sphere](Geo-Streams#stream_sphere) - indicate a sphere.
-* [transform.stream](Geo-Streams#transform_stream) - wraps a given stream.
-
-## [d3.geom (Geometry)](Geometry)
-
-### [Voronoi](Voronoi-Geom)
-
-* [d3.geom.voronoi](Voronoi-Geom#voronoi) - create a Voronoi layout with default accessors.
-* [voronoi.clipExtent](Voronoi-Geom#clipExtent) - get or set the clip extent for the tesselation.
-* [voronoi.links](Voronoi-Geom#links) - compute the Delaunay mesh as a network of links.
-* [voronoi.triangles](Voronoi-Geom#triangles) - compute the Delaunay mesh as a triangular tessellation.
-* [voronoi.x](Voronoi-Geom#x) - get or set the x-coordinate accessor for each point.
-* [voronoi.y](Voronoi-Geom#y) - get or set the y-coordinate accessor for each point.
-* [voronoi](Voronoi-Geom#_voronoi) - compute the Voronoi tessellation for the specified points.
-
-### [Quadtree](Quadtree-Geom)
-
-* [d3.geom.quadtree](Quadtree-Geom#quadtree) - constructs a quadtree for an array of points.
-* [quadtree.add](Quadtree-Geom#add) - add a point to the quadtree.
-* [quadtree.find](Quadtree-Geom#find) - find the closest point in the quadtree.
-* [quadtree.visit](Quadtree-Geom#visit) - recursively visit nodes in the quadtree.
-
-### [Polygon](Polygon-Geom)
-
-* [d3.geom.polygon](Polygon-Geom#polygon) - create a polygon from the specified array of points.
-* [polygon.area](Polygon-Geom#area) - compute the counterclockwise area of this polygon.
-* [polygon.centroid](Polygon-Geom#centroid) - compute the area centroid of this polygon.
-* [polygon.clip](Polygon-Geom#clip) - clip the specified polygon to this polygon.
-
-### [Hull](Hull-Geom)
-
-* [d3.geom.hull](Hull-Geom#hull) - create a convex hull layout with default accessors.
-* [hull](Hull-Geom#_hull) - compute the convex hull for the given array of points.
-* [hull.x](Hull-Geom#x) - get or set the *x*-coordinate accessor.
-* [hull.y](Hull-Geom#y) - get or set the *y*-coordinate accessor.
-
-## [d3.behavior (Behaviors)](Behaviors)
-
-### [Drag](Drag-Behavior)
-
-* [d3.behavior.drag](Drag-Behavior#drag)
-* [drag.on](Drag-Behavior#on)
-* [drag.origin](Drag-Behavior#origin)
-
-### [Zoom](Zoom-Behavior)
-
-* [d3.behavior.zoom](Zoom-Behavior#zoom) - create a zoom behavior.
-* [zoom.center](Zoom-Behavior#center) - an optional focal point for mousewheel zooming.
-* [zoom.duration](Zoom-Behavior#duration) - get or set the dblclick transition duration.
-* [zoom.event](Zoom-Behavior#event) - dispatch zoom events after setting the scale or translate.
-* [zoom.on](Zoom-Behavior#on) - listeners for when the scale or translate changes.
-* [zoom.scaleExtent](Zoom-Behavior#scaleExtent) - optional limits on the scale factor.
-* [zoom.scale](Zoom-Behavior#scale) - the current scale factor.
-* [zoom.size](Zoom-Behavior#size) - the dimensions of the viewport.
-* [zoom.translate](Zoom-Behavior#translate) - the current translate offset.
-* [zoom.x](Zoom-Behavior#x) - an optional scale whose domain is bound to the _x_ extent of the viewport.
-* [zoom.y](Zoom-Behavior#y) - an optional scale whose domain is bound to the _y_ extent of the viewport.
-* [zoom](Zoom-Behavior#_zoom) - apply the zoom behavior to the selected elements.
+# D3 Referência da API
+
+D3 é uma [coleção de módulos](https://github.com/d3) que são projetados para trabalhar juntos; você pode usar os módulos independentemente ou pode usá-los juntos como parte da compilação padrão. A fonte e a documentação de cada módulo estão disponíveis em seu repositório. Siga os links abaixo para saber mais. Para alterações entre as versões principais, consulte [CHANGES](https://github.com/d3/d3/blob/master/CHANGES.md); consulte também as [notas de lançamento](https://github.com/d3/d3/releases) e a [referência 3.x](https://github.com/d3/d3-3.x-api-reference/blob/master/API-Reference.md).
+
+
+
+* [Arrays](#arrays-d3-array) ([Estatística](#statistics), [Busca](#search), [Iteráveis](#iterables), [Conjuntos](#sets), [Transformações](#transformations), [Histogramas](#histograms), [Interando](#interning))
+* [Eixos](#axes-d3-axis)
+* [Brushes](#brushes-d3-brush)
+* [Chords](#chords-d3-chord)
+* [Cores](#colors-d3-color)
+* [Esquema de cores](#color-schemes-d3-scale-chromatic)
+* [Contornos](#contours-d3-contour)
+* [Diagrama Voronoi](#voronoi-diagrams-d3-delaunay)
+* [Dispatches](#dispatches-d3-dispatch)
+* [Dragging](#dragging-d3-drag)
+* [Valores separados por delimitador](#delimiter-separated-values-d3-dsv)
+* [Easings](#easings-d3-ease)
+* [Fetches](#fetches-d3-fetch)
+* [Forças](#forces-d3-force)
+* [Formatos numéricos](#number-formats-d3-format)
+* [Geografias](#geographies-d3-geo) ([Paths](#paths), [Projeções](#projections), [Esférica matemática](#spherical-math), [Formas Esféricas](#spherical-shapes), [Streams](#streams), [](#Transformações))
+* [Hierarquias](#hierarchies-d3-hierarchy)
+* [Interpoladores](#interpolators-d3-interpolate)
+* [Paths](#paths-d3-path)
+* [Polígonos](#polygons-d3-polygon)
+* [Quadtrees](#quadtrees-d3-quadtree)
+* [Random Numbers](#random-numbers-d3-random)
+* [Escalas](#scales-d3-scale) ([Continuos](#continuous-scales), [Sequencial](#sequential-scales), [Divergente](#diverging-scales), [Quantizar](#quantize-scales), [Ordinal](#ordinal-scales))
+* [Seleções](#selections-d3-selection) ([Selecionando](#selecting-elements), [Modificando](#modifying-elements), [Data](#joining-data), [Eventos](#handling-events), [Controle](#control-flow), [Variáveis locais](#local-variables), [Namespaces](#namespaces))
+* [Formas](#shapes-d3-shape) ([Arcos](#arcs), [Pies](#pies), [Linhas](#lines), [Areas](#areas), [Curvas](#curves), [Ligações](#links), [Simbolos](#symbols), [Pilhas](#stacks))
+* [Formatos de hora](#time-formats-d3-time-format)
+* [Intervalos de tempo](#time-intervals-d3-time)
+* [Temporizadores](#timers-d3-timer)
+* [Transições](#transitions-d3-transition)
+* [Zoom](#zooming-d3-zoom)
+
+D3 usa [versão semântica](http://semver.org/). A versão atual é exposta como d3.version.
+
+## [Arrays (d3-array)](https://github.com/d3/d3-array/tree/v3.2.3)
+
+Manipulação de matriz, ordenação, pesquisa, resumo, etc.
+### [Estatística](https://github.com/d3/d3-array/blob/v3.2.3/README.md#statistics)
+
+Métodos estatísticos básicas para calcular sumarizar .
+
+* [d3.min](https://github.com/d3/d3-array/blob/v3.2.3/README.md#min) - calcula o valor mínimo em um iterável.
+* [d3.minIndex](https://github.com/d3/d3-array/blob/v3.2.3/README.md#minIndex) - calcula o índice do valor mínimo em um iterável.
+* [d3.max](https://github.com/d3/d3-array/blob/v3.2.3/README.md#max) - calcula o valor máximo em um iterável.
+* [d3.maxIndex](https://github.com/d3/d3-array/blob/v3.2.3/README.md#maxIndex) - calcula o índice do valor máximo em um iterável.
+* [d3.extent](https://github.com/d3/d3-array/blob/v3.2.3/README.md#extent) - calcula o valor mínimo e máximo em um iterável.
+* [d3.sum](https://github.com/d3/d3-array/blob/v3.2.3/README.md#sum) - calcula a soma de uma iteração de números.
+* [d3.mean](https://github.com/d3/d3-array/blob/v3.2.3/README.md#mean) - calcula a média aritmética de uma iteração de números.
+* [d3.median](https://github.com/d3/d3-array/blob/v3.2.3/README.md#median) - calcula a mediana de um iterável de números (o quantil 0,5).
+* [d3.medianIndex](https://github.com/d3/d3-array/blob/v3.2.3/README.md#median) - calcula o índice mediano de um iterável de números (o quantil 0,5) .
+* [d3.mode](https://github.com/d3/d3-array/blob/v3.2.3/README.md#mode) - calcula o modo (o valor mais comum) de um iterável de números.
+* [d3.cumsum](https://github.com/d3/d3-array/blob/v3.2.3/README.md#cumsum) - calcula a soma cumulativa de um iterável.
+* [d3.rank](https://github.com/d3/d3-array/blob/v3.2.3/README.md#rank) - calcula a ordem de classificação de um iterável.
+* [d3.quantile](https://github.com/d3/d3-array/blob/v3.2.3/README.md#quantile) - calcula um quantil para uma iteração de números.
+* [d3.quantileIndex](https://github.com/d3/d3-array/blob/v3.2.3/README.md#quantileIndex) - calcula um quantil de índice para um iterável de números.
+* [d3.quantileSorted](https://github.com/d3/d3-array/blob/v3.2.3/README.md#quantileSorted) - calcula um quantil para uma matriz classificada de números.
+* [d3.variance](https://github.com/d3/d3-array/blob/v3.2.3/README.md#variance) - calcula a variância de uma iteração de números.
+* [d3.deviation](https://github.com/d3/d3-array/blob/v3.2.3/README.md#deviation) - calcula o desvio padrão de uma iteração de números.
+* [d3.fcumsum](https://github.com/d3/d3-array/blob/v3.2.3/README.md#fcumsum) - calcula uma soma cumulativa de números com precisão total.
+* [d3.fsum](https://github.com/d3/d3-array/blob/v3.2.3/README.md#fsum) - calcula uma soma de precisão completa de um iterável de números.
+* [novo d3.Adder](https://github.com/d3/d3-array/blob/v3.2.3/README.md#adder) - cria um somador de precisão total.
+* [*adder*.add](https://github.com/d3/d3-array/blob/v3.2.3/README.md#adder_add) - adiciona um valor a um somador.
+* [*adder*.valueOf](https://github.com/d3/d3-array/blob/v3.2.3/README.md#adder_valueOf) - retorna uma representação de precisão dupla do valor de um somador.
+* [d3.blur](https://github.com/d3/d3-array/blob/v3.2.3/README.md#blur) - desfoca uma matriz de números no lugar.
+* [d3.blur2](https://github.com/d3/d3-array/blob/v3.2.3/README.md#blur2) - desfoca uma matriz bidimensional de números no lugar.
+* [d3.blurImage](https://github.com/d3/d3-array/blob/v3.2.3/README.md#blurImage) - desfoque um RGBA ImageData no local.
+### [Busca](https://github.com/d3/d3-array/blob/v3.2.3/README.md#search)
+
+Métodos para pesquisar arrays para um elemento específico.
+
+* [d3.least](https://github.com/d3/d3-array/blob/v3.2.3/README.md#least) - retorna o menor elemento de um iterável.
+* [d3.leastIndex](https://github.com/d3/d3-array/blob/v3.2.3/README.md#leastIndex) - retorna o índice do menor elemento de um iterável.
+* [d3.greatest](https://github.com/d3/d3-array/blob/v3.2.3/README.md#greatest) - retorna o maior elemento de um iterável.
+* [d3.greatestIndex](https://github.com/d3/d3-array/blob/v3.2.3/README.md#greatestIndex) - retorna o índice do maior elemento de um iterável.
+* [d3.bisectCenter](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bisectCenter) - busca binária por um valor em uma matriz classificada.
+* [d3.bisectLeft](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bisectLeft) - pesquisa binária por um valor em uma matriz classificada.
+* [d3.bisect](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bisect) - pesquisa binária por um valor em uma matriz classificada.
+* [d3.bisectRight](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bisectRight) - pesquisa binária por um valor em uma matriz classificada.
+* [d3.bisector](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bisector) - divide ao meio usando um acessador ou comparador.
+* [*bisector*.center](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bisector_center) - busca binária por um valor em uma matriz classificada.
+* [*bissector*.left](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bisector_left) - bisectLeft, com o comparador fornecido.
+* [*bissector*.right](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bisector_right) - bisectRight, com o comparador fornecido.
+* [d3.quickselect](https://github.com/d3/d3-array/blob/v3.2.3/README.md#quickselect) - reordene uma matriz de números.
+* [d3.ascending](https://github.com/d3/d3-array/blob/v3.2.3/README.md#ascending) - calcula a ordem natural de dois valores.
+* [d3.descending](https://github.com/d3/d3-array/blob/v3.2.3/README.md#descending) - calcula a ordem natural de dois valores.
+
+### [Transformações](https://github.com/d3/d3-array/blob/v3.2.3/README.md#transformations)
+
+Métodos para transformar arrays e para gerar novos arrays.
+
+* [d3.flatGroup](https://github.com/d3/d3-array/blob/v3.2.3/README.md#flatGroup) - agrupa um iterável em uma matriz plana.
+* [d3.flatRollup](https://github.com/d3/d3-array/blob/v3.2.3/README.md#flatRollup) - reduz um iterável em uma matriz simples.
+* [d3.group](https://github.com/d3/d3-array/blob/v3.2.3/README.md#group) - agrupa um iterável em um mapa aninhado.
+* [d3.groups](https://github.com/d3/d3-array/blob/v3.2.3/README.md#groups) - agrupa um iterável em uma matriz aninhada.
+* [d3.groupSort](https://github.com/d3/d3-array/blob/v3.2.3/README.md#groupSort) - classifica as chaves de acordo com os valores agrupados.
+* [d3.index](https://github.com/d3/d3-array/blob/v3.2.3/README.md#index) - indexa um iterável em um mapa aninhado.
+* [d3.indexes](https://github.com/d3/d3-array/blob/v3.2.3/README.md#indexes) - indexa um iterável em uma matriz aninhada.
+* [d3.rollup](https://github.com/d3/d3-array/blob/v3.2.3/README.md#rollup) - reduz um iterável em um mapa aninhado.
+* [d3.rollups](https://github.com/d3/d3-array/blob/v3.2.3/README.md#rollups) - reduz um iterável em uma matriz aninhada.
+* [d3.count](https://github.com/d3/d3-array/blob/v3.2.3/README.md#count) - conta valores numéricos válidos em um iterável.
+* [d3.cross](https://github.com/d3/d3-array/blob/v3.2.3/README.md#cross) - calcula o produto cartesiano de dois iteráveis.
+* [d3.merge](https://github.com/d3/d3-array/blob/v3.2.3/README.md#merge) - mescla vários iteráveis em um array.
+* [d3.pairs](https://github.com/d3/d3-array/blob/v3.2.3/README.md#pairs) - cria uma matriz de pares adjacentes de elementos.
+* [d3.permute](https://github.com/d3/d3-array/blob/v3.2.3/README.md#permute) - reordene um iterável de elementos de acordo com um iterável de índices.
+* [d3.shuffle](https://github.com/d3/d3-array/blob/v3.2.3/README.md#shuffle) - randomize a ordem de um iterável.
+* [d3.shuffler](https://github.com/d3/d3-array/blob/v3.2.3/README.md#shuffler) - randomize a ordem de um iterável.
+* [d3.ticks](https://github.com/d3/d3-array/blob/v3.2.3/README.md#ticks) - gera valores representativos a partir de um intervalo numérico.
+* [d3.tickIncrement](https://github.com/d3/d3-array/blob/v3.2.3/README.md#tickIncrement) - gera valores representativos de um intervalo numérico.
+* [d3.tickStep](https://github.com/d3/d3-array/blob/v3.2.3/README.md#tickStep) - gera valores representativos de um intervalo numérico.
+* [d3.nice](https://github.com/d3/d3-array/blob/v3.2.3/README.md#nice) - estende um intervalo para alinhar com os ticks.
+* [d3.range](https://github.com/d3/d3-array/blob/v3.2.3/README.md#range) - gera um intervalo de valores numéricos.
+* [d3.transpose](https://github.com/d3/d3-array/blob/v3.2.3/README.md#transpose) - transpõe um array de arrays.
+* [d3.zip](https://github.com/d3/d3-array/blob/v3.2.3/README.md#zip) - transpõe um número variável de arrays.
+
+### [Iteráveis](https://github.com/d3/d3-array/blob/v3.2.3/README.md#iterables)
+
+* [d3.every](https://github.com/d3/d3-array/blob/v3.2.3/README.md#every) - teste se todos os valores satisfazem uma condição.
+* [d3.some](https://github.com/d3/d3-array/blob/v3.2.3/README.md#some) - teste se algum valor satisfaz uma condição.
+* [d3.filter](https://github.com/d3/d3-array/blob/v3.2.3/README.md#filter) - valores de filtro.
+* [d3.map](https://github.com/d3/d3-array/blob/v3.2.3/README.md#map) - valores do mapa.
+* [d3.reduce](https://github.com/d3/d3-array/blob/v3.2.3/README.md#reduce) - reduz os valores.
+* [d3.reverse](https://github.com/d3/d3-array/blob/v3.2.3/README.md#reverse) - inverte a ordem dos valores.
+* [d3.sort](https://github.com/d3/d3-array/blob/v3.2.3/README.md#sort) - classifica valores.
+
+### [Conjuntos](https://github.com/d3/d3-array/blob/v3.2.3/README.md#sets)
+
+* [d3.difference](https://github.com/d3/d3-array/blob/v3.2.3/README.md#difference) - calcula uma diferença definida.
+* [d3.disjoint](https://github.com/d3/d3-array/blob/v3.2.3/README.md#disjoint) - teste se dois conjuntos são disjuntos.
+* [d3.intersection](https://github.com/d3/d3-array/blob/v3.2.3/README.md#intersection) - calcula uma interseção definida.
+* [d3.superset](https://github.com/d3/d3-array/blob/v3.2.3/README.md#superset) - teste se um conjunto é um superconjunto de outro.
+* [d3.subset](https://github.com/d3/d3-array/blob/v3.2.3/README.md#subset) - teste se um conjunto é um subconjunto de outro.
+* [d3.union](https://github.com/d3/d3-array/blob/v3.2.3/README.md#union) - calcula uma união de conjuntos.
+
+### [Histogramas](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bins)
+
+Bin discrete samples into continuous, non-overlapping intervals.
+
+* [d3.bin](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bin) - crie um novo gerador de bin.
+* [*bin*](https://github.com/d3/d3-array/blob/v3.2.3/README.md#_bin) - agrupa uma determinada matriz de amostras.
+* [*bin*.value](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bin_value) - especifique um acessador de valor para cada amostra.
+* [*bin*.domain](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bin_domain) - especifique o intervalo de valores observáveis.
+* [*bin*.thresholds](https://github.com/d3/d3-array/blob/v3.2.3/README.md#bin_thresholds) - especifique como os valores são divididos em compartimentos.
+* [d3.thresholdFreedmanDiaconis](https://github.com/d3/d3-array/blob/v3.2.3/README.md#thresholdFreedmanDiaconis) - a regra de binning Freedman–Diaconis.
+* [d3.thresholdScott](https://github.com/d3/d3-array/blob/v3.2.3/README.md#thresholdScott) - regra de binning de referência normal de Scott.
+* [d3.thresholdSturges](https://github.com/d3/d3-array/blob/v3.2.3/README.md#thresholdSturges) - Fórmula de binning de Sturges.
+
+### [Interning](https://github.com/d3/d3-array/blob/v3.2.3/README.md#interning)
+
+* [d3.InternMap](https://github.com/d3/d3-array/blob/v3.2.3/README.md#InternMap) - um mapa de chave interna.
+* [d3.InternSet](https://github.com/d3/d3-array/blob/v3.2.3/README.md#InternSet) - um conjunto interno de valor.
+
+## [Eixos (d3-axis)](https://github.com/d3/d3-axis/tree/v3.0.0)
+
+Marcas de referência legíveis por humanos para escalas.
+
+* [d3.axisTop](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axisTop) - crie um novo gerador de eixo orientado para cima.
+* [d3.axisRight](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axisRight) - crie um novo gerador de eixo orientado à direita.
+* [d3.axisBottom](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axisBottom) - cria um novo gerador de eixo orientado para baixo.
+* [d3.axisLeft](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axisLeft) - crie um novo gerador de eixo orientado à esquerda.
+* [*axis*](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#_axis) - gera um eixo para a seleção dada.
+* [*axis*.scale](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_scale) - defina a escala.
+* [*axis*.ticks](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_ticks) - personalize como os ticks são gerados e formatados.
+* [*axis*.tickArguments](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_tickArguments) - personalize como os ticks são gerados e formatados.
+* [*axis*.tickValues](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_tickValues) - defina os valores do tick explicitamente.
+* [*axis*.tickFormat](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_tickFormat) - defina o formato do tick explicitamente.
+* [*axis*.tickSize](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_tickSize) - defina o tamanho dos ticks.
+* [*axis*.tickSizeInner](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_tickSizeInner) - defina o tamanho dos ticks internos.
+* [*axis*.tickSizeOuter](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_tickSizeOuter) - defina o tamanho dos ticks externos (extensão).
+* [*axis*.tickPadding](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_tickPadding) - defina o preenchimento entre marcas e rótulos.
+* [*axis*.offset](https://github.com/d3/d3-axis/blob/v3.0.0/README.md#axis_offset) - defina o deslocamento de pixel para bordas nítidas.
+
+## [Brushes (d3-brush)](https://github.com/d3/d3-brush/tree/v3.0.0)
+
+Selecione uma região uni ou bidimensional usando o mouse ou toque.
+
+* [d3.brush](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush) - crie um novo pincel bidimensional.
+* [d3.brushX](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brushX) - crie um pincel ao longo da dimensão *x*.
+* [d3.brushY](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brushY) - crie um pincel ao longo da dimensão *y*.
+* [*brush*](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#_brush) - aplique o pincel a uma seleção.
+* [*brush*.move](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush_move) - move a seleção do pincel.
+* [*brush*.clear](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush_clear) - limpa a seleção do pincel.
+* [*brush*.extent](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush_extent) - define a região que pode ser escovada.
+* [*brush*.filter](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush_filter) - controle quais eventos de entrada iniciam a escovação.
+* [*brush*.touchable](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush_touchable) - defina o detector de suporte de toque.
+* [*brush*.keyModifiers](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush_keyModifiers) - ativa ou desativa a interação de teclas.
+* [*brush*.handleSize](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush_handleSize) - defina o tamanho das alças do pincel.
+* [*brush*.on](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brush_on) - escuta eventos de pincel.
+* [d3.brushSelection](https://github.com/d3/d3-brush/blob/v3.0.0/README.md#brushSelection) - obtenha a seleção de pincel para um determinado nó.
+
+## [Chords (d3-chord)](https://github.com/d3/d3-chord/tree/v3.0.1)
+
+* [d3.chord](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#chord) - crie um novo layout de acorde.
+* [*chord*](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#_chord) - calcula o layout para a matriz fornecida.
+* [*chord*.padAngle](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#chord_padAngle) - defina o preenchimento entre grupos adjacentes.
+* [*chord*.sortGroups](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#chord_sortGroups) - define a ordem do grupo.
+* [*chord*.sortSubgroups](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#chord_sortSubgroups) - define a ordem de origem e destino dentro dos grupos.
+* [*chord*.sortChords](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#chord_sortChords) - defina a ordem dos acordes nos grupos.
+* [d3.chordDirected](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#chordDirected) - crie um gerador de acordes direcionados.
+* [d3.chordTranspose](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#chordTranspose) - crie um gerador de acordes transpostos.
+* [d3.ribbon](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon) - crie um gerador de forma de fita.
+* [*ribbon*](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#_ribbon) - gera uma forma de fita.
+* [*ribbon*.source](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_source) - defina o acessador de origem.
+* [*ribbon*.target](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_target) - defina o acessador de destino.
+* [*ribbon*.radius](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_radius) - defina a origem da fita e o raio de destino.
+* [*ribbon*.sourceRadius](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_sourceRadius) - defina o raio de origem da fita.
+* [*ribbon*.targetRadius](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_targetRadius) - defina o raio de destino da faixa de opções.
+* [*ribbon*.startAngle](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_startAngle) - defina a origem da fita ou o ângulo inicial de destino.
+* [*ribbon*.endAngle](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_endAngle) - defina a origem da fita ou o ângulo final de destino.
+* [*ribbon*.padAngle](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_padAngle) - defina o acessador de ângulo do pad.
+* [*ribbon*.context](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbon_context) - defina o contexto de renderização.
+* [d3.ribbonArrow](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbonArrow) - crie um gerador de fita de seta.
+* [*ribbonArrow*.headRadius](https://github.com/d3/d3-chord/blob/v3.0.1/README.md#ribbonArrow_headRadius) - defina o acessor do raio da ponta da seta.
+
+## [Cores (d3-color)](https://github.com/d3/d3-color/tree/v3.1.0)
+
+Manipulação de cores e conversão de espaços de cores.
+
+* [d3.color](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color) - analisa o especificador de cor CSS fornecido.
+* [*color*.opacity](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_opacity) - a opacidade da cor.
+* [*color*.rgb](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_rgb) - calcule o equivalente RGB desta cor.
+* [*color*.copy](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_copy) - retorna uma cópia desta cor.
+* [*color*.brighter](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_brighter) - crie uma cópia mais brilhante desta cor.
+* [*color*.darker](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_darker) - cria uma cópia mais escura desta cor.
+* [*color*.displayable](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_displayable) - retorna verdadeiro se a cor puder ser exibida em hardware padrão.
+* [*color*.formatHex](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_formatHex) - retorna a representação de string RRGBBB hexadecimal desta cor.
+* [*color*.formatHex8](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_formatHex8) - retorna a representação de string hexadecimal RRGGBBAA desta cor.
+* [*color*.formatHsl](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_formatHsl) - retorna a representação de string RGB desta cor.
+* [*color*.formatRgb](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_formatRgb) - retorna a representação de string HSL desta cor.
+* [*color*.toString](https://github.com/d3/d3-color/blob/v3.1.0/README.md#color_toString) - retorna a representação de string RGB desta cor.
+* [d3.rgb](https://github.com/d3/d3-color/blob/v3.1.0/README.md#rgb) - cria uma nova cor RGB.
+* [*rgb*.clamp](https://github.com/d3/d3-color/blob/v3.1.0/README.md#rgb_clamp) - retorna a cópia desta cor presa ao espaço de cores RGB.
+* [d3.hsl](https://github.com/d3/d3-color/blob/v3.1.0/README.md#hsl) - crie uma nova cor HSL.
+* [*hsl*.clamp](https://github.com/d3/d3-color/blob/v3.1.0/README.md#hsl_clamp) - retorna a cópia desta cor presa ao espaço de cores HSL.
+* [d3.lab](https://github.com/d3/d3-color/blob/v3.1.0/README.md#lab) - crie uma nova cor Lab.
+* [d3.gray](https://github.com/d3/d3-color/blob/v3.1.0/README.md#gray) - crie um novo Lab gray.
+* [d3.hcl](https://github.com/d3/d3-color/blob/v3.1.0/README.md#hcl) - crie uma nova cor HCL.
+* [d3.lch](https://github.com/d3/d3-color/blob/v3.1.0/README.md#lch) - cria uma nova cor HCL.
+* [d3.cubehelix](https://github.com/d3/d3-color/blob/v3.1.0/README.md#cubehelix) - crie uma nova cor Cubehelix.
+
+## [Esquema de cores (d3-scale-chromatic)](https://github.com/d3/d3-scale-chromatic/tree/v3.0.0)
+
+Cores e paletas para escalas quantitativas, ordinais e categóricas.
+### Categórico
+
+* [d3.schemeCategory10](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeCategory10) - uma matriz de dez cores categóricas.
+* [d3.schemeAccent](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeAccent) - uma matriz de oito cores categóricas.
+* [d3.schemeDark2](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeDark2) - uma matriz de oito cores categóricas.
+* [d3.schemePaired](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePaired) - uma matriz de doze cores categóricas.
+* [d3.schemePastel1](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePastel1) - uma matriz de nove cores categóricas.
+* [d3.schemePastel2](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePastel2) - uma matriz de oito cores categóricas.
+* [d3.schemeSet1](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeSet1) - uma matriz de nove cores categóricas.
+* [d3.schemeSet2](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeSet2) - uma matriz de oito cores categóricas.
+* [d3.schemeSet3](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeSet3) - uma matriz de doze cores categóricas.
+* [d3.schemeTableau10](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeTableau10) - uma matriz de dez cores categóricas.
+
+### Divergente
+
+* [d3.interpolateBrBG](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateBrBG) - interpolador ColorBrewer BrBG.
+* [d3.interpolatePiYG](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolatePiYG) - interpolador ColorBrewer PiYG.
+* [d3.interpolatePRGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolatePRGn) - interpolador ColorBrewer PRGn.
+* [d3.interpolatePuOr](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolatePuOr) - interpolador ColorBrewer PuOr.
+* [d3.interpolateRdBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateRdBu) - interpolador ColorBrewer RdBu.
+* [d3.interpolateRdGy](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateRdGy) - interpolador ColorBrewer RdGy.
+* [d3.interpolateRdYlBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateRdYlBu) - interpolador ColorBrewer RdYlBu.
+* [d3.interpolateRdYlGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateRdYlGn) - interpolador ColorBrewer RdYlGn.
+* [d3.interpolateSpectral](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateSpectral) - ColorBrewer interpolador espectral.
+* [d3.schemeBrBG](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeBrBG) - Esquema ColorBrewer BrBG.
+* [d3.schemePiYG](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePiYG) - Esquema ColorBrewer PiYG.
+* [d3.schemePRGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePRGn) - Esquema ColorBrewer PRGn.
+* [d3.schemePuOr](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePuOr) - Esquema ColorBrewer PuOr.
+* [d3.schemeRdBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeRdBu) - Esquema ColorBrewer RdBu.
+* [d3.schemeRdGy](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeRdGy) - Esquema ColorBrewer RdGy.
+* [d3.schemeRdYlBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeRdYlBu) - Esquema ColorBrewer RdYlBu.
+* [d3.schemeRdYlGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeRdYlGn) - Esquema ColorBrewer RdYlGn.
+* [d3.schemeSpectral](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeSpectral) - Esquema espectral do ColorBrewer.
+
+### Sequencial (Single Hue)
+
+* [d3.interpolateBlues](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateBlues) -
+* [d3.interpolateGreens](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateGreens) -
+* [d3.interpolateGreys](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateGreys) -
+* [d3.interpolateOranges](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateOranges) -
+* [d3.interpolatePurples](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolatePurples) -
+* [d3.interpolateReds](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateReds) -
+* [d3.schemeBlues](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeBlues) -
+* [d3.schemeGreens](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeGreens) -
+* [d3.schemeGreys](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeGreys) -
+* [d3.schemeOranges](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeOranges) -
+* [d3.schemePurples](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePurples) -
+* [d3.schemeReds](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeReds) -
+
+### Sequencial (Multi-Hue)
+
+* [d3.interpolateBuGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateBuGn) - interpolador ColorBrewer BuGn.
+* [d3.interpolateBuPu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateBuPu) - interpolador ColorBrewer BuPu.
+* [d3.interpolateCividis](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateCividis) - interpolador cividis.
+* [d3.interpolateCool](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateCool) - interpolador legal.
+* [d3.interpolateCubehelixDefault](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateCubehelixDefault) - interpolador cubehelix.
+* [d3.interpolateGnBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateGnBu) - interpolador ColorBrewer GnBu.
+* [d3.interpolateInferno](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateInferno) - interpolador inferno.
+* [d3.interpolateMagma](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateMagma) - interpolador de magma.
+* [d3.interpolateOrRd](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateOrRd) - interpolador ColorBrewer OrRd.
+* [d3.interpolatePlasma](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolatePlasma) - interpolador de plasma.
+* [d3.interpolatePuBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolatePuBu) - interpolador ColorBrewer PuBu.
+* [d3.interpolatePuBuGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolatePuBuGn) - interpolador ColorBrewer PuBuGn.
+* [d3.interpolatePuRd](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolatePuRd) - interpolador ColorBrewer PuRd.
+* [d3.interpolateRdPu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateRdPu) - interpolador ColorBrewer RdPu.
+* [d3.interpolateTurbo](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateTurbo) - interpolador turbo.
+* [d3.interpolateViridis](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateViridis) - interpolador viridis.
+* [d3.interpolateWarm](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateWarm) - interpolador quente.
+* [d3.interpolateYlGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateYlGn) - interpolador ColorBrewer YlGn.
+* [d3.interpolateYlGnBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateYlGnBu) - interpolador ColorBrewer YlGnBu.
+* [d3.interpolateYlOrBr](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateYlOrBr) - interpolador ColorBrewer YlOrBr.
+* [d3.interpolateYlOrRd](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateYlOrRd) - interpolador ColorBrewer YlOrRd.
+* [d3.schemeBuGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeBuGn) - Esquema ColorBrewer BuGn.
+* [d3.schemeBuPu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeBuPu) - Esquema ColorBrewer BuPu.
+* [d3.schemeGnBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeGnBu) - Esquema ColorBrewer GnBu.
+* [d3.schemeOrRd](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeOrRd) - Esquema ColorBrewer OrRd.
+* [d3.schemePuBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePuBu) - Esquema ColorBrewer PuBu.
+* [d3.schemePuBuGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePuBuGn) - Esquema ColorBrewer PuBuGn.
+* [d3.schemePuRd](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemePuRd) - Esquema ColorBrewer PuRd.
+* [d3.schemeRdPu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeRdPu) - Esquema ColorBrewer RdPu.
+* [d3.schemeYlGn](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeYlGn) - Esquema ColorBrewer YlGn.
+* [d3.schemeYlGnBu](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeYlGnBu) - Esquema ColorBrewer YlGnBu.
+* [d3.schemeYlOrBr](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeYlOrBr) - Esquema ColorBrewer YlOrBr.
+* [d3.schemeYlOrRd](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#schemeYlOrRd) - Esquema ColorBrewer YlOrRd.
+### Cíclico
+
+* [d3.interpolateRainbow](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateRainbow) - o arco-íris “menos zangado”
+* [d3.interpolateSinebow](https://github.com/d3/d3-scale-chromatic/blob/v3.0.0/README.md#interpolateSinebow) - o arco-íris suave “sinebow”
+
+## [Contornos (d3-contour)](https://github.com/d3/d3-contour/tree/v4.0.2)
+
+Calcular polígonos de contorno usando quadrados em movimento.
+
+* [d3.contours](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#contours) - crie um novo gerador de contorno.
+* [*contours*](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#_contours) - calcula os contornos para uma determinada grade de valores.
+* [*contours*.contour](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#contours_contour) - calcula um contorno para um determinado valor.
+* [*contours*.size](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#contours_size) - defina o tamanho de um gerador de contorno.
+* [*contours*.smooth](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#contours_smooth) - define se os contornos gerados são suavizados ou não.
+* [*contours*.thresholds](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#contours_thresholds) - define os limites de um gerador de contorno.
+* [d3.contourDensity](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#contourDensity) - crie um novo estimador de densidade.
+* [*density*](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#_density) - estima a densidade de uma determinada matriz de amostras.
+* [*density*.x](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#density_x) - defina o acessador *x* do estimador de densidade.
+* [*density*.y](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#density_y) - defina o acessador *y* do estimador de densidade.
+* [*density*.weight](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#density_weight) - defina o acessador *weight* do estimador de densidade.
+* [*density*.size](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#density_size) - defina o tamanho do estimador de densidade.
+* [*density*.cellSize](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#density_cellSize) - defina o tamanho da célula do estimador de densidade.
+* [*density*.thresholds](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#density_thresholds) - defina os limites do estimador de densidade.
+* [*density*.bandwidth](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#density_bandwidth) - defina a largura de banda do estimador de densidade.
+* [*density*.contours](https://github.com/d3/d3-contour/blob/v4.0.2/README.md#density_contours) - calcula contornos de densidade.
+
+## [Diagrama Voronoi (d3-delaunay)](https://github.com/d3/d3-delaunay/tree/v6.0.4)
+
+Calcule o diagrama de Voronoi de um conjunto de pontos bidimensionais.
+
+* [new Delaunay](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#new_Delaunay) - cria uma triangulação delaunay para uma matriz de coordenadas de ponto.
+* [Delaunay.from](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_from) - cria uma triangulação delaunay para um iterável de pontos.
+* [*delaunay*.points](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_points) - as coordenadas dos pontos.
+* [*delaunay*.halfedges](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_halfedges) - as meias-bordas delaunay.
+* [*delaunay*.hull](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_hull) - o casco convexo como índices de pontos.
+* [*delaunay*.triangles](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_triangles) - os triângulos delaunay.
+* [*delaunay*.inedges](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_inedges) - as bordas delaunay
+* [*delaunay*.find](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_find) - encontre o ponto mais próximo na triangulação delaunay.
+* [*delaunay*.neighbors](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_neighbors) - os vizinhos de um ponto na triangulação delaunay.
+* [*delaunay*.render](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_render) - renderiza as arestas da triangulação delaunay.
+* [*delaunay*.renderHull](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_renderHull) - renderiza o casco convexo.
+* [*delaunay*.renderTriangle](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_renderTriangle) - renderiza um triângulo.
+* [*delaunay*.renderPoints](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_renderPoints) - renderiza os pontos.
+* [*delaunay*.hullPolygon](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_hullPolygon) - o casco convexo fechado como coordenadas de ponto.
+* [*delaunay*.trianglePolygons](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_trianglePolygons) - iterar sobre todos os triângulos como polígonos.
+* [*delaunay*.trianglePolygon](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_trianglePolygon) - retorna um triângulo como um polígono.
+* [*delaunay*.update](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_update) - atualize uma triangulação delaunay no local.
+* [*delaunay*.voronoi](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#delaunay_voronoi) - calcula o diagrama voronoi associado a uma triangulação delaunay.
+* [*voronoi*.delaunay](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_delaunay) - a triangulação delaunay da fonte do diagrama de voronoi.
+* [*voronoi*.circumcenters](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_circumcenters) - os circuncentros dos triângulos.
+* [*voronoi*.vectors](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_vectors) - instruções para as células externas (infinitas) do diagrama voronoi.
+* [*voronoi*.xmin](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_xmin) - defina o limite *xmin* da extensão.
+* [*voronoi*.ymin](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_ymin) - defina o limite *ymin* da extensão.
+* [*voronoi*.xmax](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_xmax) - defina o limite *xmax* da extensão.
+* [*voronoi*.ymax](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_ymax) - defina o limite *ymax* da extensão.
+* [*voronoi*.contains](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_contains) - teste se um ponto está dentro de uma célula voronoi.
+* [*voronoi*.neighbors](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_neighbors) - os vizinhos de um ponto no diagrama de voronoi.
+* [*voronoi*.render](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_render) - renderiza a malha de células voronoi.
+* [*voronoi*.renderBounds](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_renderBounds) - renderiza a extensão.
+* [*voronoi*.renderCell](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_renderCell) - renderiza uma célula voronoi.
+* [*voronoi*.cellPolygons](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_cellPolygons) - iterar sobre todas as células como polígonos.
+* [*voronoi*.cellPolygon](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_cellPolygon) - retorna uma célula como um polígono.
+* [*voronoi*.update](https://github.com/d3/d3-delaunay/blob/v6.0.4/README.md#voronoi_update) - atualize um diagrama voronoi no local.
+
+## [Despachos (d3-dispatch)](https://github.com/d3/d3-dispatch/tree/v3.0.1)
+
+Separe preocupações usando retornos de chamada nomeados.
+
+* [d3.dispatch](https://github.com/d3/d3-dispatch/blob/v3.0.1/README.md#dispatch) - crie um despachante de evento personalizado.
+* [*dispatch*.on](https://github.com/d3/d3-dispatch/blob/v3.0.1/README.md#dispatch_on) - registrar ou cancelar o registro de um ouvinte de evento.
+* [*dispatch*.copy](https://github.com/d3/d3-dispatch/blob/v3.0.1/README.md#dispatch_copy) - cria uma cópia de um dispatcher.
+* [*dispatch*.call](https://github.com/d3/d3-dispatch/blob/v3.0.1/README.md#dispatch_call) - despacha um evento para ouvintes registrados.
+* [*dispatch*.apply](https://github.com/d3/d3-dispatch/blob/v3.0.1/README.md#dispatch_apply) - despacha um evento para ouvintes registrados.
+
+## [Dragging (d3-drag)](https://github.com/d3/d3-drag/tree/v3.0.0)
+
+Arraste e solte SVG, HTML ou Canvas usando o mouse ou entrada de toque.
+
+* [d3.drag](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#drag) - cria um comportamento de arrastar.
+* [*drag*](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#_drag) - aplica o comportamento de arrastar a uma seleção.
+* [*drag*.container](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#drag_container) - defina o sistema de coordenadas.
+* [*drag*.filter](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#drag_filter) - ignore alguns eventos de entrada iniciais.
+* [*drag*.touchable](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#drag_touchable) - defina o detector de suporte de toque.
+* [*drag*.subject](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#drag_subject) - define o que está sendo arrastado.
+* [*drag*.clickDistance](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#drag_clickDistance) - defina o limite de distância do clique.
+* [*drag*.on](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#drag_on) - ouça eventos de arrastar.
+* [d3.dragDisable](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#dragDisable) - evita arrastar e soltar nativo e seleção de texto.
+* [d3.dragEnable](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#dragEnable) - permite arrastar e soltar nativo e seleção de texto.
+* [*event*.on](https://github.com/d3/d3-drag/blob/v3.0.0/README.md#event_on) - ouça eventos de arrastar no gesto atual.
+
+## [Valores separados por delimitador (d3-dsv)](https://github.com/d3/d3-dsv/tree/v3.0.1)
+
+Analisar e formatar valores separados por delimitador, mais comumente CSV e TSV.
+
+* [d3.csvParse](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#csvParse) - analisa a string CSV fornecida, retornando uma matriz de objetos.
+* [d3.csvParseRows](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#csvParseRows) - analisa a string CSV fornecida, retornando uma matriz de linhas.
+* [d3.csvFormat](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#csvFormat) - formata a matriz de objetos fornecida como CSV.
+* [d3.csvFormatBody](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#csvFormatBody) - formata a matriz de objetos fornecida como CSV.
+* [d3.csvFormatRows](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#csvFormatRows) - formata a matriz de linhas fornecida como CSV.
+* [d3.csvFormatRow](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#csvFormatRow) - formata a linha fornecida como CSV.
+* [d3.csvFormatValue](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#csvFormatValue) - formata o valor fornecido como CSV.
+* [d3.tsvParse](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#tsvParse) - analisa a string TSV fornecida, retornando uma matriz de objetos.
+* [d3.tsvParseRows](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#tsvParseRows) - analisa a string TSV fornecida, retornando uma matriz de linhas.
+* [d3.tsvFormat](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#tsvFormat) - formata a matriz de objetos fornecida como TSV.
+* [d3.tsvFormatBody](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#tsvFormatBody) - formata a matriz de objetos fornecida como TSV.
+* [d3.tsvFormatRows](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#tsvFormatRows) - formata a matriz de linhas fornecida como TSV.
+* [d3.tsvFormatRow](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#tsvFormatRow) - formata a linha fornecida como TSV.
+* [d3.tsvFormatValue](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#tsvFormatValue) - formata o valor fornecido como TSV.
+* [d3.dsvFormat](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#dsvFormat) - cria um novo analisador e formatador para o delimitador fornecido.
+* [*dsv*.parse](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#dsv_parse) - analisa a string fornecida, retornando uma matriz de objetos.
+* [*dsv*.parseRows](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#dsv_parseRows) - analisa a string fornecida, retornando uma matriz de linhas.
+* [*dsv*.format](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#dsv_format) - formata a matriz de objetos fornecida.
+* [*dsv*.formatBody](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#dsv_formatBody) - formata a matriz de objetos fornecida.
+* [*dsv*.formatRows](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#dsv_formatRows) - formata a matriz de linhas fornecida.
+* [*dsv*.formatRow](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#dsv_formatRow) - formata a linha fornecida.
+* [*dsv*.formatValue](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#dsv_formatValue) - formata o valor fornecido.
+* [d3.autoType](https://github.com/d3/d3-dsv/blob/v3.0.1/README.md#autoType) - infere automaticamente tipos de valor para o objeto fornecido.
+  
+## [Easings (d3-ease)](https://github.com/d3/d3-ease/tree/v3.0.1)
+
+Easing funções para animação suave.
+
+* [*ease*](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#_ease) - facilita o tempo normalizado fornecido.
+* [d3.easeLinear](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeLinear) - atenuação linear; a função identidade.
+* [d3.easePolyIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easePolyIn) - atenuação polinomial; eleva o tempo à potência dada.
+* [d3.easePolyOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easePolyOut) - atenuação polinomial reversa.
+* [d3.easePoly](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easePoly) - um alias para easyPolyInOut.
+* [d3.easePolyInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easePolyInOut) - atenuação polinomial simétrica.
+* [*poly*.exponent](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#poly_exponent) - especifique o expoente polinomial.
+* [d3.easeQuadIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeQuadIn) - atenuação quadrática; tempo de quadrados.
+* [d3.easeQuadOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeQuadOut) - easing quadrático reverso.
+* [d3.easeQuad](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeQuad) - um alias paraeasyQuadInOut.
+* [d3.easeQuadInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeQuadInOut) - atenuação quadrática simétrica.
+* [d3.easeCubicIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeCubicIn) - atenuação cúbica; tempo de cubos.
+* [d3.easeCubicOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeCubicOut) - atenuação cúbica reversa.
+* [d3.easeCubic](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeCubic) - um alias paraeasyCubicInOut.
+* [d3.easeCubicInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeCubicInOut) - atenuação cúbica simétrica.
+* [d3.easeSinIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeSinIn) - atenuação senoidal.
+* [d3.easeSinOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeSinOut) - easing senoidal reverso.
+* [d3.easeSin](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeSin) - um apelido para easySinInOut.
+* [d3.easeSinInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeSinInOut) - atenuação senoidal simétrica.
+* [d3.easeExpIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeExpIn) - atenuação exponencial.
+* [d3.easeExpOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeExpOut) - atenuação exponencial reversa.
+* [d3.easeExp](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeExp) - um alias para easyExpInOut.
+* [d3.easeExpInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeExpInOut) - atenuação exponencial simétrica.
+* [d3.easeCircleIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeCircleIn) - atenuação circular.
+* [d3.easeCircleOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeCircleOut) - easing circular reverso.
+* [d3.easeCircle](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeCircle) - um alias paraeasyCircleInOut.
+* [d3.easeCircleInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeCircleInOut) - atenuação circular simétrica.
+* [d3.easeElasticIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeElasticIn) - flexibilização elástica, como um elástico.
+* [d3.easeElastic](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeElastic) - um alias para easeElasticOut.
+* [d3.easeElasticOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeElasticOut) - easing elástico reverso.
+* [d3.easeElasticInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeElasticInOut) - atenuação elástica simétrica.
+* [*elastic*.amplitude](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#elastic_amplitude) - especifique a amplitude elástica.
+* [*elastic*.period](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#elastic_period) - especifique o período elástico.
+* [d3.easeBackIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeBackIn) - easing antecipatório, como um dançarino dobrando os joelhos antes de pular.
+* [d3.easeBackOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeBackOut) - easing antecipatório reverso.
+* [d3.easeBack](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeBack) - um alias para easyBackInOut.
+* [d3.easeBackInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeBackInOut) - easing antecipatório simétrico.
+* [*back*.overshoot](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#back_overshoot) - especifique a quantidade de overshoot.
+* [d3.easeBounceIn](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeBounceIn) - bounce easing, como uma bola de borracha.
+* [d3.easeBounce](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeBounce) - um alias paraeasyBounceOut.
+* [d3.easeBounceOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeBounceOut) - suavização de rejeição reversa.
+* [d3.easeBounceInOut](https://github.com/d3/d3-ease/blob/v3.0.1/README.md#easeBounceInOut) - atenuação de salto simétrico.
+
+## [Fetches (d3-fetch)](https://github.com/d3/d3-fetch/tree/v3.0.1)
+
+Métodos de conveniência no topo da API Fetch.
+
+* [d3.blob](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#blob) - obtenha um arquivo como um blob.
+* [d3.buffer](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#buffer) - obtém um arquivo como um buffer de matriz.
+* [d3.csv](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#csv) - obtenha um arquivo de valores separados por vírgula (CSV).
+* [d3.dsv](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#dsv) - obtenha um arquivo de valores separados por delimitador (CSV).
+* [d3.html](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#html) - obtenha um arquivo HTML.
+* [d3.image](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#image) - obtenha uma imagem.
+* [d3.json](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#json) - obtenha um arquivo JSON.
+* [d3.svg](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#svg) - obtenha um arquivo SVG.
+* [d3.text](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#text) - obtenha um arquivo de texto simples.
+* [d3.tsv](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#tsv) - obtenha um arquivo de valores separados por tabulações (TSV).
+* [d3.xml](https://github.com/d3/d3-fetch/blob/v3.0.1/README.md#xml) - obtenha um arquivo XML.
+
+## [Forças (d3-force)](https://github.com/d3/d3-force/tree/v3.0.0)
+
+Layout de gráfico direcionado por força usando a integração Verlet de velocidade.
+
+* [d3.forceSimulation](https://github.com/d3/d3-force/blob/v3.0.0/README.md#forceSimulation) - crie uma nova simulação de força.
+* [*simulation*.restart](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_restart) - reaqueça e reinicie o cronômetro da simulação.
+* [*simulation*.stop](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_stop) - pare o cronômetro da simulação.
+* [*simulação*.tick](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_tick) - avance a simulação um passo.
+* [*simulação*.nodes](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_nodes) - defina os nós da simulação.
+* [*simulação*.alpha](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_alpha) - defina o alfa atual.
+* [*simulation*.alphaMin](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_alphaMin) - defina o limite alfa mínimo.
+* [*simulation*.alphaDecay](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_alphaDecay) - defina a taxa de decaimento exponencial alfa.
+* [*simulation*.alphaTarget](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_alphaTarget) - defina o alfa alvo.
+* [*simulation*.velocityDecay](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_velocityDecay) - defina a taxa de decaimento da velocidade.
+* [*simulation*.force](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_force) - adicionar ou remover um force.
+* [*simulation*.find](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_find) - encontre o nó mais próximo da posição especificada.
+* [*simulation*.randomSource](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_randomSource) - defina a fonte aleatória da simulação.
+* [*simulation*.on](https://github.com/d3/d3-force/blob/v3.0.0/README.md#simulation_on) - adicionar ou remover um ouvinte de evento.
+* [*force*](https://github.com/d3/d3-force/blob/v3.0.0/README.md#_force) - aplique a força.
+* [*force*.initialize](https://github.com/d3/d3-force/blob/v3.0.0/README.md#force_initialize) - inicialize a força com os nós fornecidos.
+* [d3.forceCenter](https://github.com/d3/d3-force/blob/v3.0.0/README.md#forceCenter) - cria uma força centralizadora.
+* [*center*.x](https://github.com/d3/d3-force/blob/v3.0.0/README.md#center_x) - defina a coordenada *x* do centro.
+* [*center*.y](https://github.com/d3/d3-force/blob/v3.0.0/README.md#center_y) - defina a coordenada *y* do centro.
+* [*center*.strength](https://github.com/d3/d3-force/blob/v3.0.0/README.md#center_strength) - defina a intensidade da força de centralização.
+* [d3.forceCollide](https://github.com/d3/d3-force/blob/v3.0.0/README.md#forceCollide) - cria uma força de colisão circular.
+* [*collide*.radius](https://github.com/d3/d3-force/blob/v3.0.0/README.md#collide_radius) - defina o raio do círculo.
+* [*collide*.strength](https://github.com/d3/d3-force/blob/v3.0.0/README.md#collide_strength) - defina a intensidade da resolução de colisão.
+* [*collide*.iterations](https://github.com/d3/d3-force/blob/v3.0.0/README.md#collide_iterations) - defina o número de iterações.
+* [d3.forceLink](https://github.com/d3/d3-force/blob/v3.0.0/README.md#forceLink) - cria uma força de link.
+* [*link*.links](https://github.com/d3/d3-force/blob/v3.0.0/README.md#link_links) - defina a matriz de links.
+* [*link*.id](https://github.com/d3/d3-force/blob/v3.0.0/README.md#link_id) - vincula nós por índice numérico ou identificador de string.
+* [*link*.distance](https://github.com/d3/d3-force/blob/v3.0.0/README.md#link_distance) - defina a distância do link.
+* [*link*.strength](https://github.com/d3/d3-force/blob/v3.0.0/README.md#link_strength) - defina a força do link.
+* [*link*.iterations](https://github.com/d3/d3-force/blob/v3.0.0/README.md#link_iterations) - defina o número de iterações.
+* [d3.forceManyBody](https://github.com/d3/d3-force/blob/v3.0.0/README.md#forceManyBody) - crie uma força de muitos corpos.
+* [*manyBody*.strength](https://github.com/d3/d3-force/blob/v3.0.0/README.md#manyBody_strength) - defina a intensidade da força.
+* [*manyBody*.theta](https://github.com/d3/d3-force/blob/v3.0.0/README.md#manyBody_theta) - define a precisão da aproximação Barnes–Hut.
+* [*manyBody*.distanceMin](https://github.com/d3/d3-force/blob/v3.0.0/README.md#manyBody_distanceMin) - limita a força quando os nós estão próximos.
+* [*manyBody*.distanceMax](https://github.com/d3/d3-force/blob/v3.0.0/README.md#manyBody_distanceMax) - limita a força quando os nós estão distantes.
+* [d3.forceX](https://github.com/d3/d3-force/blob/v3.0.0/README.md#forceX) - crie uma força de posicionamento *x*.
+* [*x*.strength](https://github.com/d3/d3-force/blob/v3.0.0/README.md#x_strength) - defina a intensidade da força.
+* [*x*.x](https://github.com/d3/d3-force/blob/v3.0.0/README.md#x_x) - defina a coordenada *x* de destino.
+* [d3.forceY](https://github.com/d3/d3-force/blob/v3.0.0/README.md#forceY) - crie uma força de posicionamento *y*.
+* [*y*.strength](https://github.com/d3/d3-force/blob/v3.0.0/README.md#y_strength) - defina a intensidade da força.
+* [*y*.y](https://github.com/d3/d3-force/blob/v3.0.0/README.md#y_y) - defina a coordenada *y* de destino.
+* [d3.forceRadial](https://github.com/d3/d3-force/blob/v3.0.0/README.md#forceRadial) - cria uma força de posicionamento radial.
+* [*radial*.strength](https://github.com/d3/d3-force/blob/v3.0.0/README.md#radial_strength) - defina a intensidade da força.
+* [*radial*.radius](https://github.com/d3/d3-force/blob/v3.0.0/README.md#radial_radius) - defina o raio alvo.
+* [*radial*.x](https://github.com/d3/d3-force/blob/v3.0.0/README.md#radial_x) - defina a coordenada *x* do centro do alvo.
+* [*radial*.y](https://github.com/d3/d3-force/blob/v3.0.0/README.md#radial_y) - defina a coordenada *y* do centro do alvo.
+
+## [Formatos numéricos (d3-format)](https://github.com/d3/d3-format/tree/v3.1.0)
+
+Formatar números para consumo humano.
+
+* [d3.format](https://github.com/d3/d3-format/blob/v3.1.0/README.md#format) - alias para *locale*.format na localidade padrão.
+* [d3.formatPrefix](https://github.com/d3/d3-format/blob/v3.1.0/README.md#formatPrefix) - alias para *locale*.formatPrefix na localidade padrão.
+* [*locale*.format](https://github.com/d3/d3-format/blob/v3.1.0/README.md#locale_format) - cria um formato numérico.
+* [*locale*.formatPrefix](https://github.com/d3/d3-format/blob/v3.1.0/README.md#locale_formatPrefix) - cria um formato de número de prefixo SI.
+* [d3.formatSpecifier](https://github.com/d3/d3-format/blob/v3.1.0/README.md#formatSpecifier) - analisa um especificador de formato numérico.
+* [novo d3.FormatSpecifier](https://github.com/d3/d3-format/blob/v3.1.0/README.md#FormatSpecifier) - aumenta um objeto especificador de formato numérico.
+* [d3.precisionFixed](https://github.com/d3/d3-format/blob/v3.1.0/README.md#precisionFixed) - calcula precisão decimal para notação de ponto fixo.
+* [d3.precisionPrefix](https://github.com/d3/d3-format/blob/v3.1.0/README.md#precisionPrefix) - calcula a precisão decimal para notação de prefixo SI.
+* [d3.precisionRound](https://github.com/d3/d3-format/blob/v3.1.0/README.md#precisionRound) - calcula dígitos significativos para notação arredondada.
+* [d3.formatLocale](https://github.com/d3/d3-format/blob/v3.1.0/README.md#formatLocale) - defina uma localidade personalizada.
+* [d3.formatDefaultLocale](https://github.com/d3/d3-format/blob/v3.1.0/README.md#formatDefaultLocale) - define a localidade padrão.
+
+## [Geografias (d3-geo)](https://github.com/d3/d3-geo/tree/v3.1.0)
+
+Projeções geográficas, formas e matemática.
+### [Paths](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#paths)
+
+* [d3.geoPath](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoPath) - crie um novo gerador de caminho geográfico.
+* [*path*](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#_path) - projeta e renderiza o recurso especificado.
+* [*path*.area](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#path_area) - calcula a área planar projetada de um determinado recurso.
+* [*path*.bounds](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#path_bounds) - calcula a caixa delimitadora planar projetada de um determinado recurso.
+* [*path*.centroid](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#path_centroid) - calcula o centróide planar projetado de um determinado recurso.
+* [*path*.measure](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#path_measure) - calcula o comprimento planar projetado de um determinado recurso.
+* [*path*.projection](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#path_projection) - defina a projeção geográfica.
+* [*path*.context](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#path_context) - defina o contexto de renderização.
+* [*path*.digits](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#path_digits) - defina a precisão de saída.
+* [*path*.pointRadius](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#path_pointRadius) - defina o raio para exibir recursos de ponto.
+
+### [Projeções](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projections)
+
+* [*projection*](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#_projection) - projeta o ponto especificado da esfera para o plano.
+* [*projection*.invert](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_invert) - desprojeta o ponto especificado do plano para a esfera.
+* [*projection*.stream](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_stream) - envolve o fluxo especificado na geometria do projeto.
+* [*projection*.preclip](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_preclip) - defina a função de recorte esférico da projeção.
+* [*projection*.postclip](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_postclip) - defina a função de recorte cartesiano da projeção.
+* [*projection*.clipAngle](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_clipAngle) - defina o raio do círculo do clipe.
+* [*projection*.clipExtent](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_clipExtent) - defina a extensão do clipe da viewport, em pixels.
+
+* [*projection*.scale](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_scale) - defina o fator de escala.
+* [*projection*.translate](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_translate) - defina o deslocamento da tradução.
+* [*projection*.center](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_center) - defina o ponto central.
+* [*projection*.angle](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_angle) - defina a rotação pós-projeção.
+* [*projection*.reflectX](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_reflectX) - reflete a dimensão *x*.
+* [*projection*.reflectY](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_reflectY) - reflete a dimensão *y*.
+* [*projection*.rotate](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_rotate) - defina os ângulos de rotação esférica de três eixos.
+* [*projection*.precision](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_precision) - defina o limite de precisão para amostragem adaptativa.
+* [*projection*.fitExtent](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_fitExtent) - defina a escala e traduza para caber em um objeto GeoJSON.
+* [*projection*.fitSize](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_fitSize) - defina a escala e traduza para caber em um objeto GeoJSON.
+* [*projection*.fitWidth](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_fitWidth) - defina a escala e traduza para ajustar um objeto GeoJSON.
+* [*projection*.fitHeight](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#projection_fitHeight) - defina a escala e traduza para caber em um objeto GeoJSON.
+* [d3.geoAzimuthalEqualArea](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoAzimuthalEqualArea) - a projeção azimutal de área igual.
+* [d3.geoAzimuthalEqualAreaRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoAzimuthalEqualAreaRaw) - a projeção de área igual azimutal bruta.
+* [d3.geoAzimuthalEquidistant](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoAzimuthalEquidistant) - a projeção equidistante azimutal.
+* [d3.geoAzimuthalEquidistantRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoAzimuthalEquidistantRaw) - a projeção equidistante azimutal bruta.
+* [d3.geoGnomonic](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoGnomonic) - a projeção gnomônica.
+* [d3.geoGnomonicRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoGnomonicRaw) - a projeção gnomônica bruta.
+* [d3.geoOrthographic](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoOrthographic) - a projeção ortográfica azimutal.
+* [d3.geoOrthographicRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoOrthographicRaw) - a projeção ortográfica azimutal bruta.
+* [d3.geoStereographic](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoStereographic) - a projeção estereográfica azimutal.
+* [d3.geoStereographicRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoStereographicRaw) - a projeção estereográfica azimutal bruta.
+* [d3.geoEqualEarth](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoEqualEarth) - a projeção Equal Earth.
+* [d3.geoEqualEarthRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoEqualEarthRaw) - a projeção Equal Earth bruta.
+* [d3.geoAlbersUsa](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoAlbersUsa) - uma projeção composta de Albers para os Estados Unidos.
+* [*conic*.parallels](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#conic_parallels) - defina os dois paralelos padrão.
+* [d3.geoAlbers](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoAlbers) - a projeção cônica de área igual de Albers.
+* [d3.geoConicConformal](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoConicConformal) - a projeção conforme cônica.
+* [d3.geoConicConformalRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoConicConformalRaw) - a projeção conformal cônica bruta.
+* [d3.geoConicEqualArea](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoConicEqualArea) - a projeção cônica de área igual (Albers).
+* [d3.geoConicEqualAreaRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoConicEqualAreaRaw) - a projeção de área igual cônica bruta (Albers).
+* [d3.geoConicEquidistant](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoConicEquidistant) - a projeção cônica equidistante.
+* [d3.geoConicEquidistantRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoConicEquidistantRaw) - a projeção equidistante cônica bruta.
+* [d3.geoEquirectangular](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoEquirectangular) - a projeção equirectangular (plate carreé).
+* [d3.geoEquirectangularRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoEquirectangularRaw) - a projeção equirectangular bruta (plate carreé).
+* [d3.geoMercator](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoMercator) - a projeção esférica de Mercator.
+* [d3.geoMercatorRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoMercatorRaw) - a projeção bruta de Mercator.
+* [d3.geoTransverseMercator](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoTransverseMercator) - a projeção esférica transversal de Mercator.
+* [d3.geoTransverseMercatorRaw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoTransverseMercatorRaw) - a projeção esférica transversa bruta de Mercator.
+* [d3.geoNaturalEarth1](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoNaturalEarth1) - a projeção Equal Earth, versão 1.
+* [d3.geoNaturalEarth1Raw](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoNaturalEarth1Raw) - a projeção bruta Equal Earth, versão 1
+
+### [Projeções brutas](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#raw-projections)
+
+* [*project*](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#_project) - projeta o ponto especificado da esfera para o plano.
+* [*project*.invert](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#project_invert) - desprojeta o ponto especificado do plano para a esfera.
+* [d3.geoProjection](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoProjection) - crie uma projeção personalizada.
+* [d3.geoProjectionMutator](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoProjectionMutator) - crie uma projeção configurável personalizada.
+### [Esférica matemática](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#spherical-math)
+
+* [d3.geoArea](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoArea) - calcula a área esférica de um determinado recurso.
+* [d3.geoBounds](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoBounds) - calcula a caixa delimitadora de latitude-longitude para um determinado recurso.
+* [d3.geoCentroid](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoCentroid) - calcula o centróide esférico de um determinado recurso.
+* [d3.geoDistance](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoDistance) - calcula a distância do grande arco entre dois pontos.
+* [d3.geoLength](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoLength) - calcula o comprimento de uma string de linha ou o perímetro de um polígono.
+* [d3.geoInterpolate](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoInterpolate) - interpolar entre dois pontos ao longo de um grande arco.
+* [d3.geoContains](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoContains) - teste se um ponto está dentro de um determinado recurso.
+* [d3.geoRotation](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoRotation) - cria uma função de rotação para os ângulos especificados.
+* [*rotation*](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#_rotation) - gire o ponto dado ao redor da esfera.
+* [*rotation*.invert](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#rotation_invert) - desgirar o ponto dado ao redor da esfera.
+### [Formas Esféricas](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#spherical-shapes)
+
+* [d3.geoCircle](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoCircle) - crie um gerador de círculos.
+* [*círculo*](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#_circle) - gera um círculo por partes como um polígono.
+* [*circle*.center](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#circle_center) - especifique o centro do círculo em latitude e longitude.
+* [*circle*.radius](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#circle_radius) - especifique o raio angular em graus.
+* [*circle*.precision](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#circle_precision) - especifique a precisão do círculo por partes.
+* [d3.geoGraticule](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoGraticule) - crie um gerador de gratícula.
+* [*graticule*](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#_graticule) - gera uma MultiLineString de meridianos e paralelos.
+* [*graticule*.lines](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_lines) - gera uma matriz de LineStrings de meridianos e paralelos.
+* [*graticule*.outline](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_outline) - gera um Polígono da extensão da gratícula.
+* [*graticule*.extent](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_extent) - obter ou definir as extensões principais e secundárias.
+* [*graticule*.extentMajor](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_extentMajor) - obtenha ou defina a extensão principal.
+* [*graticule*.extentMinor](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_extentMinor) - obtenha ou defina a extensão menor.
+* [*graticule*.step](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_step) - obter ou definir os intervalos de passo maior e menor.
+* [*graticule*.stepMajor](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_stepMajor) - obtenha ou defina os principais intervalos de passos.
+* [*graticule*.stepMinor](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_stepMinor) - obtenha ou defina os intervalos de passo menores.
+* [*graticule*.precision](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#graticule_precision) - obtenha ou defina a precisão latitudinal.
+* [d3.geoGraticule10](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoGraticule10) - gera a gratícula global padrão de 10°.
+
+### [Streams](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#streams)
+
+* [d3.geoStream](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoStream) - converte um objeto GeoJSON em um fluxo de geometria.
+* [*stream*.point](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#stream_point) - indica um ponto com as coordenadas especificadas.
+* [*stream*.lineStart](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#stream_lineStart) - indica o início de uma linha ou anel.
+* [*stream*.lineEnd](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#stream_lineEnd) - indica o fim de uma linha ou anel.
+* [*stream*.polygonStart](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#stream_polygonStart) - indica o início de um polígono.
+* [*stream*.polygonEnd](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#stream_polygonEnd) - indica o fim de um polígono.
+* [*stream*.sphere](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#stream_sphere) - indica a esfera.
+
+### [Transformações](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#transforms)
+
+* [d3.geoTransform](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoTransform) - defina uma transformação de geometria personalizada.
+* [d3.geoIdentity](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoIdentity) - dimensionar, traduzir ou recortar geometria planar.
+
+### [Recorte](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#clipping)
+
+* [*preclip*](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#preclip) - pré-clipping em coordenadas geográficas.
+* [*postclip*](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#postclip) - pós-clipping em coordenadas planares.
+* [d3.geoClipAntimeridian](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoClipAntimeridian) - corta geometrias esféricas que cruzam o antimeridiano.
+* [d3.geoClipCircle](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoClipCircle) - recorta geometrias esféricas em um pequeno círculo.
+* [d3.geoClipRectangle](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#geoClipRectangle) - recorta geometrias planas em uma viewport retangular.
+## [Hierarquias (d3-hierarchy)](https://github.com/d3/d3-hierarchy/tree/v3.1.2)
+
+Algoritmos de layout para visualização de dados hierárquicos.
+
+* [d3.hierarchy](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#hierarchy) - constrói um nó raiz a partir de dados hierárquicos.
+* [*node*.ancestors](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_ancestors) - gera uma matriz de ancestrais.
+* [*node*.descendants](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_descendants) - gera uma matriz de descendentes.
+* [*node*.leaves](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_leaves) - gera um array de folhas.
+* [*node*.find](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_find) - encontre um nó na hierarquia.
+* [*node*.path](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_path) - gera o caminho mais curto para outro nó.
+* [*node*.links](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_links) - gera uma matriz de links.
+* [*node*.sum](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_sum) - avalia e agrega valores quantitativos.
+* [*node*.count](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_count) - conte o número de folhas.
+* [*node*.sort](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_sort) - classifica todos os irmãos descendentes.
+* [*node*[Symbol.iterator]](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_iterator) - iterar em uma hierarquia.
+* [*node*.each](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_each) - travessia em largura.
+* [*node*.eachAfter](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_eachAfter) - travessia pós-ordem.
+* [*node*.eachBefore](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_eachBefore) - travessia de pré-encomenda.
+* [*node*.copy](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#node_copy) - copia uma hierarquia.
+* [d3.stratify](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#stratify) - cria um novo operador stratify.
+* [*stratify*](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#_stratify) - construa um nó raiz a partir de dados tabulares.
+* [*stratify*.id](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#stratify_id) - defina o acessador de id do nó.
+* [*stratify*.parentId](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#stratify_parentId) - defina o acessador de id do nó pai.
+* [*stratify*.path](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#stratify_path) - defina o acessador de caminho.
+* [d3.cluster](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#cluster) - crie um novo layout de cluster (dendrograma).
+* [*cluster*](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#_cluster) - layout da hierarquia especificada em um dendrograma.
+* [*cluster*.size](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#cluster_size) - defina o tamanho do layout.
+* [*cluster*.nodeSize](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#cluster_nodeSize) - defina o tamanho do nó.
+* [*cluster*.separation](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#cluster_separation) - define a separação entre as folhas.
+* [d3.tree](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#tree) - crie um novo layout de árvore organizada.
+* [*tree*](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#_tree) - layout da hierarquia especificada em uma árvore organizada.
+* [*tree*.size](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#tree_size) - defina o tamanho do layout.
+* [*tree*.nodeSize](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#tree_nodeSize) - defina o tamanho do nó.
+* [*tree*.separation](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#tree_separation) - defina a separação entre os nós.
+* [d3.treemap](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap) - crie um novo layout de mapa de árvore.
+* [*treemap*](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#_treemap) - layout da hierarquia especificada como um mapa de árvore.
+* [*treemap*.tile](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_tile) - defina o método de mosaico.
+* [*treemap*.size](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_size) - defina o tamanho do layout.
+* [*treemap*.round](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_round) - define se as coordenadas de saída são arredondadas.
+* [*treemap*.padding](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_padding) - defina o preenchimento.
+* [*treemap*.paddingInner](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_paddingInner) - defina o preenchimento entre irmãos.
+* [*treemap*.paddingOuter](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_paddingOuter) - defina o preenchimento entre pai e filhos.
+* [*treemap*.paddingTop](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_paddingTop) - defina o preenchimento entre a borda superior do pai e os filhos.
+* [*treemap*.paddingRight](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_paddingRight) - defina o preenchimento entre a borda direita do pai e os filhos.
+* [*treemap*.paddingBottom](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_paddingBottom) - defina o preenchimento entre a borda inferior do pai e os filhos.
+* [*treemap*.paddingLeft](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemap_paddingLeft) - defina o preenchimento entre a borda esquerda do pai e os filhos.
+* [d3.treemapBinary](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemapBinary) - lado a lado usando uma árvore binária balanceada.
+* [d3.treemapDice](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemapDice) - lado a lado em uma linha horizontal.
+* [d3.treemapSlice](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemapSlice) - lado a lado em uma coluna vertical.
+* [d3.treemapSliceDice](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemapSliceDice) - alterne entre cortar e cortar.
+* [d3.treemapSquarify](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemapSquarify) - lado a lado usando linhas quadradas por Bruls *et. al.*
+* [d3.treemapResquarify](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#treemapResquarify) - como d3.treemapSquarify, mas executa atualizações estáveis.
+* [*squarify*.ratio](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#squarify_ratio) - defina a proporção do retângulo desejado.
+* [d3.partition](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#partition) - crie um novo layout de partição (pingente de gelo ou sunburst).
+* [*partition*](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#_partition) - layout da hierarquia especificada como um diagrama de partição.
+* [*partition*.size](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#partition_size) - defina o tamanho do layout.
+* [*partition*.round](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#partition_round) - define se as coordenadas de saída são arredondadas.
+* [*partition*.padding](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#partition_padding) - defina o preenchimento.
+* [d3.pack](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#pack) - crie um novo layout de empacotamento circular.
+* [*pack*](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#_pack) - faça o layout da hierarquia especificada usando o empacotamento circular.
+* [*pack*.radius](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#pack_radius) - defina o acessor radius.
+* [*pack*.size](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#pack_size) - defina o tamanho do layout.
+* [*pack*.padding](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#pack_padding) - defina o preenchimento.
+* [d3.packSiblings](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#packSiblings) - empacota a matriz especificada de círculos.
+* [d3.packEnclose](https://github.com/d3/d3-hierarchy/blob/v3.1.2/README.md#packEnclose) - coloque a matriz especificada de círculos.
+  
+## [Interpoladores (d3-interpolate)](https://github.com/d3/d3-interpolate/tree/v3.0.1)
+
+Interpole números, cores, strings, arrays, objetos, o que for!
+
+* [d3.interpolate](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolate) - interpola valores arbitrários.
+* [d3.interpolateNumber](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateNumber) - interpolar números.
+* [d3.interpolateRound](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateRound) - interpolar inteiros.
+* [d3.interpolateString](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateString) - interpola strings com números embutidos.
+* [d3.interpolateDate](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateDate) - interpolar datas.
+* [d3.interpolateArray](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateArray) - interpola matrizes de valores arbitrários.
+* [d3.interpolateNumberArray](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateNumberArray) - interpola matrizes de números.
+* [d3.interpolateObject](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateObject) - interpolar objetos arbitrários.
+* [d3.interpolateTransformCss](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateTransformCss) - interpola transformações CSS 2D.
+* [d3.interpolateTransformSvg](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateTransformSvg) - interpola transformações 2D SVG.
+* [d3.interpolateZoom](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateZoom) - zoom e panorâmica entre duas visualizações.
+* [*interpolateZoom*.rho](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolate_rho) - defina a curvatura *rho* do interpolador de zoom.
+* [d3.interpolateDiscrete](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateDiscrete) - gera um interpolador discreto a partir de um conjunto de valores.
+* [d3.quantize](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#quantize) - gera amostras com espaçamento uniforme a partir de um interpolador.
+* [d3.interpolateRgb](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateRgb) - interpolar cores RGB.
+* [d3.interpolateRgbBasis](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateRgbBasis) - gera um B-spline através de um conjunto de cores.
+* [d3.interpolateRgbBasisClosed](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateRgbBasisClosed) - gera um B-spline fechado por meio de um conjunto de cores.
+* [d3.interpolateHsl](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateHsl) - interpolar cores HSL.
+* [d3.interpolateHslLong](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateHslLong) - interpolar cores HSL, o caminho mais longo.
+* [d3.interpolateLab](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateLab) - interpola as cores do Lab.
+* [d3.interpolateHcl](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateHcl) - interpolar cores HCL.
+* [d3.interpolateHclLong](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateHclLong) - interpolar cores HCL, o caminho mais longo.
+* [d3.interpolateCubehelix](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateCubehelix) - interpolar cores Cubehelix.
+* [d3.interpolateCubehelixLong](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateCubehelixLong) - interpolar cores Cubehelix, o caminho mais longo.
+* [*interpolate*.gamma](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolate_gamma) - aplique correção de gama durante a interpolação.
+* [d3.interpolateHue](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateHue) - interpola um ângulo de tonalidade.
+* [d3.interpolateBasis](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateBasis) - gera um B-spline por meio de um conjunto de valores.
+* [d3.interpolateBasisClosed](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#interpolateBasisClosed) - gera um B-spline fechado por meio de um conjunto de valores.
+* [d3.piecewise](https://github.com/d3/d3-interpolate/blob/v3.0.1/README.md#piecewise) - gera um interpolador linear por partes a partir de um conjunto de valores.
+
+## [Paths (d3-path)](https://github.com/d3/d3-path/tree/v3.1.0)
+
+Serialize comandos de caminho do Canvas para SVG.
+
+* [d3.path](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path) - crie um novo serializador de caminho.
+* [*path*.moveTo](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_moveTo) - move para o ponto especificado.
+* [*path*.closePath](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_closePath) - fecha o subcaminho atual.
+* [*path*.lineTo](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_lineTo) - desenha um segmento de linha reta.
+* [*path*.quadraticCurveTo](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_quadraticCurveTo) - desenha um segmento Bézier quadrático.
+* [*path*.bezierCurveTo](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_bezierCurveTo) - desenha um segmento cúbico de Bézier.
+* [*path*.arcTo](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_arcTo) - desenha um segmento de arco circular.
+* [*path*.arc](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_arc) - desenha um segmento de arco circular.
+* [*path*.rect](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_rect) - desenha um retângulo.
+* [*path*.digits](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_digits) - defina a precisão de saída.
+* [*path*.toString](https://github.com/d3/d3-path/blob/v3.1.0/README.md#path_toString) - serializar para uma string de dados de caminho SVG.
+
+## [Poligonos (d3-polygon)](https://github.com/d3/d3-polygon/tree/v3.0.1)
+
+Operações geométricas para polígonos bidimensionais.
+
+* [d3.polygonArea](https://github.com/d3/d3-polygon/blob/v3.0.1/README.md#polygonArea) - calcula a área do polígono fornecido.
+* [d3.polygonCentroid](https://github.com/d3/d3-polygon/blob/v3.0.1/README.md#polygonCentroid) - calcula o centróide do polígono fornecido.
+* [d3.polygonHull](https://github.com/d3/d3-polygon/blob/v3.0.1/README.md#polygonHull) - calcula a cobertura convexa dos pontos dados.
+* [d3.polygonContains](https://github.com/d3/d3-polygon/blob/v3.0.1/README.md#polygonContains) - testa se um ponto está dentro de um polígono.
+* [d3.polygonLength](https://github.com/d3/d3-polygon/blob/v3.0.1/README.md#polygonLength) - calcula o comprimento do perímetro do polígono fornecido.
+
+## [Quadtrees (d3-quadtree)](https://github.com/d3/d3-quadtree/tree/v3.0.1)
+
+Subdivisão espacial recursiva bidimensional.
+
+* [d3.quadtree](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree) - cria uma nova quadtree vazia.
+* [*quadtree*.x](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_x) - defina o acessador *x*.
+* [*quadtree*.y](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_y) - defina o acessador *y*.
+* [*quadtree*.extent](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_extent) - estenda a quadtree para cobrir uma extensão.
+* [*quadtree*.cover](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_cover) - estenda a quadtree para cobrir um ponto.
+* [*quadtree*.add](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_add) - adiciona um dado a uma quadtree.
+* [*quadtree*.addAll](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_addAll) - adiciona uma matriz de dados a uma quadtree.
+* [*quadtree*.remove](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_remove) - remove um dado de uma quadtree.
+* [*quadtree*.removeAll](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_removeAll) - remove uma matriz de dados de uma quadtree.
+* [*quadtree*.copy](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_copy) - cria uma cópia de um quadtree.
+* [*quadtree*.root](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_root) - obtenha o nó raiz do quadtree.
+* [*quadtree*.data](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_data) - recupera todos os dados do quadtree.
+* [*quadtree*.size](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_size) - conte o número de dados na quadtree.
+* [*quadtree*.find](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_find) - encontre rapidamente o datum mais próximo em uma quadtree.
+* [*quadtree*.visit](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_visit) - visita seletivamente nós em uma quadtree.
+* [*quadtree*.visitAfter](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_visitAfter) - visite todos os nós em uma quadtree.
+
+## [Números aleatórios(d3-random)](https://github.com/d3/d3-random/tree/v3.0.1)
+
+Gere números aleatórios de várias distribuições.
+
+* [d3.randomUniform](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomUniform) - de uma distribuição uniforme.
+* [d3.randomInt](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomInt) - de uma distribuição inteira uniforme.
+* [d3.randomNormal](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomNormal) - de uma distribuição normal.
+* [d3.randomLogNormal](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomLogNormal) - de uma distribuição log-normal.
+* [d3.randomBates](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomBates) - de uma distribuição Bates.
+* [d3.randomIrwinHall](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomIrwinHall) - de uma distribuição Irwin–Hall.
+* [d3.randomExponential](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomExponential) - de uma distribuição exponencial.
+* [d3.randomPareto](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomPareto) - de uma distribuição de Pareto.
+* [d3.randomBernoulli](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomBernoulli) - de uma distribuição de Bernoulli.
+* [d3.randomGeometric](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomGeometric) - de uma distribuição geométrica.
+* [d3.randomBinomial](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomBinomial) - de uma distribuição binomial.
+* [d3.randomGamma](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomGamma) - de uma distribuição gama.
+* [d3.randomBeta](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomBeta) - de uma distribuição beta.
+* [d3.randomWeibull](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomWeibull) - de uma distribuição Weibull, Gumbel ou Fréchet.
+* [d3.randomCauchy](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomCauchy) - de uma distribuição Cauchy.
+* [d3.randomLogistic](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomLogistic) - de uma distribuição logística.
+* [d3.randomPoisson](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomPoisson) - de uma distribuição de Poisson.
+* [*random*.source](https://github.com/d3/d3-random/blob/v3.0.1/README.md#random_source) - defina a fonte de aleatoriedade.
+* [d3.randomLcg](https://github.com/d3/d3-random/blob/v3.0.1/README.md#randomLcg) - um gerador de números pseudoaleatórios semeados.
+
+## [Escalas (d3-scale)](https://github.com/d3/d3-scale/tree/v4.0.2)
+
+Codificações que mapeiam dados abstratos para representação visual.
+### [Escalas Contínuas](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous-scales)
+
+Mapeie um domínio quantitativo contínuo para um intervalo contínuo.
+
+* [*contínuo*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_continuous) - calcula o valor do intervalo correspondente a um determinado valor de domínio.
+* [*continuous*.invert](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_invert) - calcula o valor do domínio correspondente a um determinado valor de intervalo.
+* [*continuous*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_domain) - defina o domínio de entrada.
+* [*continuous*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_range) - defina o intervalo de saída.
+* [*continuous*.rangeRound](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_rangeRound) - defina o intervalo de saída e ative o arredondamento.
+* [*contínuo*.clamp](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_clamp) - habilita a fixação ao domínio ou intervalo.
+* [*continuous*.unknown](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_unknown) - defina o valor de saída para entradas desconhecidas.
+* [*continuous*.interpolate](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_interpolate) - defina o interpolador de saída.
+* [*continuous*.ticks](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_ticks) - calcula valores representativos do domínio.
+* [*contínuo*.tickFormat](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_tickFormat) - formata ticks para consumo humano.
+* [*contínuo*.nice](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_nice) - estenda o domínio para bons números redondos.
+* [*continuous*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#continuous_copy) - crie uma cópia desta escala.
+* [d3.tickFormat](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#tickFormat) - formata ticks para consumo humano.
+* [d3.scaleLinear](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleLinear) - cria uma escala linear quantitativa.
+* [d3.scalePow](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scalePow) - crie uma escala de potência quantitativa.
+* [*pow*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_pow) - calcula o valor do intervalo correspondente a um determinado valor de domínio.
+* [*pow*.invert](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_invert) - calcula o valor do domínio correspondente a um determinado valor de intervalo.
+* [*pow*.exponent](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_exponent) - defina o expoente de potência.
+* [*pow*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_domain) - defina o domínio de entrada.
+* [*pow*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_range) - defina o intervalo de saída.
+* [*pow*.rangeRound](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_rangeRound) - defina o intervalo de saída e ative o arredondamento.
+* [*pow*.clamp](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_clamp) - permite a fixação no domínio ou intervalo.
+* [*pow*.interpolate](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_interpolate) - defina o interpolador de saída.
+* [*pow*.ticks](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_ticks) - calcula valores representativos do domínio.
+* [*pow*.tickFormat](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_tickFormat) - formata ticks para consumo humano.
+* [*pow*.nice](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_nice) - estenda o domínio para bons números redondos.
+* [*pow*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#pow_copy) - crie uma cópia desta escala.
+* [d3.scaleSqrt](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleSqrt) - crie uma escala de potência quantitativa com expoente 0,5.
+* [d3.scaleLog](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleLog) - crie uma escala logarítmica quantitativa.
+* [*log*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_log) - calcula o valor do intervalo correspondente a um determinado valor de domínio.
+* [*log*.invert](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_invert) - calcula o valor do domínio correspondente a um determinado valor de intervalo.
+* [*log*.base](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_base) - defina a base logarítmica.
+* [*log*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_domain) - defina o domínio de entrada.
+* [*log*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_range) - defina o intervalo de saída.
+* [*log*.rangeRound](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_rangeRound) - defina o intervalo de saída e ative o arredondamento.
+* [*log*.clamp](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_clamp) - habilita a fixação ao domínio ou intervalo.
+* [*log*.interpolate](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_interpolate) - defina o interpolador de saída.
+* [*log*.ticks](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_ticks) - calcula valores representativos do domínio.
+* [*log*.tickFormat](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#log_tickFormat) - formata ticks para consumo humano.
+* [*log*.nice](https://github.
+
+### [Escalas sequenciais](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#sequential-scales)
+
+Mapeie um domínio quantitativo contínuo para um interpolador fixo contínuo.
+
+* [d3.scaleSequential](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleSequential) - cria uma escala sequencial.
+* [*sequential*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_sequential) - calcula o valor do intervalo correspondente a um valor de entrada.
+* [*sequential*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#sequential_domain) - defina o domínio de entrada.
+* [*sequential*.clamp](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#sequential_clamp) - ativa a fixação no domínio.
+* [*sequential*.interpolator](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#sequential_interpolator) - defina o interpolador de saída da balança.
+* [*sequential*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#sequential_range) - defina o intervalo de saída.
+* [*sequential*.rangeRound](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#sequential_rangeRound) - defina o intervalo de saída e ative o arredondamento.
+* [*sequential*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#sequential_copy) - crie uma cópia desta escala.
+* [d3.scaleSequentialLog](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleSequentialLog) - cria uma escala sequencial logarítmica.
+* [d3.scaleSequentialPow](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleSequentialPow) - crie uma escala sequencial de potência.
+* [d3.scaleSequentialSqrt](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleSequentialSqrt) - crie uma escala sequencial de potência com expoente 0,5.
+* [d3.scaleSequentialSymlog](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleSequentialSymlog) - cria uma escala sequencial logarítmica simétrica.
+* [d3.scaleSequentialQuantile](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleSequentialQuantile) - crie uma escala sequencial usando uma transformação *p*-quantil.
+* [*sequentialQuantile*.quantiles](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#sequentialQuantile_quantiles) - retorna os quantis da escala.
+
+### [Escalas Divergentes](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#diverging-scales)
+
+Mapeie um domínio quantitativo contínuo para um interpolador fixo contínuo.
+
+* [d3.scaleDiverging](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleDiverging) - cria uma escala divergente.
+* [*diverging*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_diverging) - calcula o valor do intervalo correspondente a um valor de entrada.
+* [*diverging*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#diverging_domain) - defina o domínio de entrada.
+* [*diverging*.clamp](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#diverging_clamp) - permite a fixação no domínio ou intervalo.
+* [*diverging*.interpolator](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#diverging_interpolator) - defina o interpolador de saída da escala.
+* [*diverging*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#diverging_range) - defina o intervalo de saída.
+* [*diverging*.rangeRound](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#diverging_rangeRound) - defina o intervalo de saída e ative o arredondamento.
+* [*diverging*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#diverging_copy) - crie uma cópia desta escala.
+* [*diverging*.unknown](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#diverging_unknown) - defina o valor de saída para entradas desconhecidas.
+* [d3.scaleDivergingLog](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleDivergingLog) - cria uma escala logarítmica divergente.
+* [d3.scaleDivergingPow](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleDivergingPow) - cria uma escala de potência divergente.
+* [d3.scaleDivergingSqrt](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleDivergingSqrt) - crie uma escala de potência divergente com expoente 0,5.
+* [d3.scaleDivergingSymlog](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleDivergingSymlog) - cria uma escala logarítmica simétrica divergente.
+
+### [Escalas de quantização](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize-scales)
+
+Mapeie um domínio quantitativo contínuo para um intervalo discreto.
+
+* [d3.scaleQuantize](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleQuantize) - cria uma escala linear de quantização uniforme.
+* [*quantize*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_quantize) - calcula o valor do intervalo correspondente a um determinado valor de domínio.
+* [*quantize*.invertExtent](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize_invertExtent) - calcula os valores de domínio correspondentes a um determinado valor de intervalo.
+* [*quantize*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize_domain) - defina o domínio de entrada.
+* [*quantize*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize_range) - defina o intervalo de saída.
+* [*quantize*.ticks](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize_ticks) - calcula valores representativos do domínio.
+* [*quantize*.tickFormat](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize_tickFormat) - formata ticks para consumo humano.
+* [*quantize*.nice](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize_nice) - estenda o domínio para bons números redondos.
+* [*quantize*.thresholds](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize_thresholds) - retorna a matriz de limites calculados dentro do domínio.
+* [*quantize*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantize_copy) - crie uma cópia desta escala.
+* [d3.scaleQuantile](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleQuantile) - cria uma escala linear de quantização quantílica.
+* [*quantile*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_quantile) - calcula o valor do intervalo correspondente a um determinado valor de domínio.
+* [*quantile*.invertExtent](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantile_invertExtent) - calcula os valores de domínio correspondentes a um determinado valor de intervalo.
+* [*quantile*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantile_domain) - defina o domínio de entrada.
+* [*quantile*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantile_range) - defina o intervalo de saída.
+* [*quantile*.quantiles](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantile_quantiles) - obtenha os limites de quantil.
+* [*quantile*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#quantile_copy) - crie uma cópia desta escala.
+* [d3.scaleThreshold](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleThreshold) - cria uma escala linear de quantização arbitrária.
+* [*threshold*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_threshold) - calcula o valor do intervalo correspondente a um determinado valor de domínio.
+* [*threshold*.invertExtent](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#threshold_invertExtent) - calcula os valores de domínio correspondentes a um determinado valor de intervalo.
+* [*threshold*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#threshold_domain) - defina o domínio de entrada.
+* [*threshold*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#threshold_range) - defina o intervalo de saída.
+* [*threshold*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#threshold_copy) - crie uma cópia desta escala.
+
+### [Escalas Ordinais](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#ordinal-scales)
+
+Mapeie um domínio discreto para um intervalo discreto.
+
+* [d3.scaleOrdinal](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleOrdinal) - cria uma escala ordinal.
+* [*ordinal*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_ordinal) - calcula o valor do intervalo correspondente a um determinado valor de domínio.
+* [*ordinal*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#ordinal_domain) - defina o domínio de entrada.
+* [*ordinal*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#ordinal_range) - defina o intervalo de saída.
+* [*ordinal*.unknown](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#ordinal_unknown) - defina o valor de saída para entradas desconhecidas.
+* [*ordinal*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#ordinal_copy) - crie uma cópia desta escala.
+* [d3.scaleImplicit](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleImplicit) - um valor desconhecido especial para domínios implícitos.
+* [d3.scaleBand](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scaleBand) - cria uma escala de banda ordinal.
+* [*band*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_band) - calcula o início da banda correspondente a um determinado valor de domínio.
+* [*band*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_domain) - defina o domínio de entrada.
+* [*band*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_range) - defina o intervalo de saída.
+* [*band*.rangeRound](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_rangeRound) - defina o intervalo de saída e ative o arredondamento.
+* [*band*.round](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_round) - ativa o arredondamento.
+* [*band*.paddingInner](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_paddingInner) - define o preenchimento entre as bandas.
+* [*band*.paddingOuter](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_paddingOuter) - define o preenchimento fora da primeira e última bandas.
+* [*band*.padding](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_padding) - define o preenchimento fora e entre as bandas.
+* [*band*.align](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_align) - defina o alinhamento da banda, se houver espaço extra.
+* [*band*.bandwidth](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_bandwidth) - obtém a largura de cada banda.
+* [*band*.step](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_step) - obtenha a distância entre os inícios de bandas adjacentes.
+* [*band*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#band_copy) - crie uma cópia desta escala.
+* [d3.scalePoint](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#scalePoint) - cria uma escala de ponto ordinal.
+* [*point*](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#_point) - calcula o ponto correspondente a um determinado valor de domínio.
+* [*point*.domain](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_domain) - defina o domínio de entrada.
+* [*point*.range](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_range) - defina o intervalo de saída.
+* [*point*.rangeRound](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_rangeRound) - defina o intervalo de saída e ative o arredondamento.
+* [*point*.round](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_round) - ativa o arredondamento.
+* [*point*.padding](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_padding) - define o preenchimento fora do primeiro e do último ponto.
+* [*point*.align](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_align) - defina o alinhamento do ponto, se houver espaço extra.
+* [*point*.bandwidth](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_bandwidth) - retorna zero.
+* [*point*.step](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_step) - obtém a distância entre o início de pontos adjacentes.
+* [*point*.copy](https://github.com/d3/d3-scale/blob/v4.0.2/README.md#point_copy) - crie uma cópia desta escala.
+
+## [Seleções (d3-selection)](https://github.com/d3/d3-selection/tree/v3.0.0)
+
+Transforme o DOM selecionando elementos e juntando-se aos dados.
+### [Selecionando Elementos](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selecting-elements)
+
+* [d3.selection](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection) - select the root document element.
+* [d3.select](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#select) - select an element from the document.
+* [d3.selectAll](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selectAll) - select multiple elements from the document.
+* [*selection*.select](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_select) - select a descendant element for each selected element.
+* [*selection*.selectAll](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_selectAll) - select multiple descendants for each selected element.
+* [*selection*.filter](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_filter) - filter elements based on data.
+* [*selection*.merge](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_merge) - merge this selection with another.
+* [*selection*.selectChild](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_selectChild) - select a child element for each selected element.
+* [*selection*.selectChildren](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_selectChildren) - select the children elements for each selected element.
+* [*selection*.selection](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_selection) - return the selection.
+* [d3.matcher](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#matcher) - test whether an element matches a selector.
+* [d3.selector](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selector) - select an element.
+* [d3.selectorAll](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selectorAll) - select elements.
+* [d3.window](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#window) - get a node’s owner window.
+* [d3.style](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#style) - get a node’s current style value.
+
+### [Modificando Elementos](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#modifying-elements)
+
+* [*selection*.attr](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_attr) - obter ou definir um atributo.
+* [*selection*.classed](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_classed) - obter, adicionar ou remover classes CSS.
+* [*selection*.style](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_style) - obtenha ou defina uma propriedade de estilo.
+* [*selection*.property](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_property) - obtenha ou defina uma propriedade (bruta).
+* [*selection*.text](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_text) - obtenha ou defina o conteúdo do texto.
+* [*selection*.html](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_html) - obtenha ou defina o HTML interno.
+* [*selection*.append](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_append) - criar, anexar e selecionar novos elementos.
+* [*selection*.insert](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_insert) - criar, inserir e selecionar novos elementos.
+* [*selection*.remove](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_remove) - remove elementos do documento.
+* [*selection*.clone](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_clone) - insere clones de elementos selecionados.
+* [*selection*.sort](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_sort) - classifica os elementos no documento com base nos dados.
+* [*selection*.order](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_order) - reordena elementos no documento para corresponder à seleção.
+* [*selection*.raise](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_raise) - reordena cada elemento como o último filho de seu pai.
+* [*selection*.lower](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_lower) - reordena cada elemento como o primeiro filho de seu pai.
+* [d3.create](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#create) - cria e seleciona um elemento separado.
+* [d3.creator](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#creator) - cria um elemento por nome.
+
+### [Dados de junção](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#joining-data)
+
+* [*selection*.data](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_data) - bind elements to data.
+* [*selection*.join](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_join) - enter, update or exit elements based on data.
+* [*selection*.enter](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_enter) - get the enter selection (data missing elements).
+* [*selection*.exit](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_exit) - get the exit selection (elements missing data).
+* [*selection*.datum](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_datum) - get or set element data (without joining).
+
+### [Manipulando Eventos](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#handling-events)
+
+* [*selection*.on](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_on) - add or remove event listeners.
+* [*selection*.dispatch](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_dispatch) - dispatch a custom event.
+* [d3.pointer](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#pointer) - get the pointer’s position of an event.
+* [d3.pointers](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#pointers) - get the pointers’ positions of an event.
+
+### [Controle de fluxo](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#control-flow)
+
+* [*selection*.each](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_each) - call a function for each element.
+* [*selection*.call](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_call) - call a function with this selection.
+* [*selection*.empty](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_empty) - returns true if this selection is empty.
+* [*selection*.nodes](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_nodes) - returns an array of all selected elements.
+* [*selection*.node](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_node) - returns the first (non-null) element.
+* [*selection*.size](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_size) - returns the count of elements.
+* [*selection*[Symbol.iterator]](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#selection_iterator) - iterate over the selection’s nodes.
+
+### [Variáveis locais](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#local-variables)
+
+* [d3.local](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#local) - declares a new local variable.
+* [*local*.set](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#local_set) - set a local variable’s value.
+* [*local*.get](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#local_get) - get a local variable’s value.
+* [*local*.remove](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#local_remove) - delete a local variable.
+* [*local*.toString](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#local_toString) - get the property identifier of a local variable.
+
+### [Namespaces](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#namespaces)
+
+* [d3.namespace](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#namespace) - qualify a prefixed XML name, such as “xlink:href”.
+* [d3.namespaces](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#namespaces) - the built-in XML namespaces.
+
+## [Shapes (d3-shape)](https://github.com/d3/d3-shape/tree/v3.2.0)
+
+Primitivas gráficas para visualização.
+
+### [Arcos](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arcs)
+
+Setores circulares ou anulares, como em um gráfico de pizza ou rosca.
+
+* [d3.arc](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc) - crie um novo gerador de arco.
+* [*arc*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_arc) - gera um arco para o datum fornecido.
+* [*arc*.centroid](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_centroid) - calcula o ponto médio de um arco.
+* [*arc*.innerRadius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_innerRadius) - defina o raio interno.
+* [*arc*.outerRadius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_outerRadius) - defina o raio externo.
+* [*arc*.cornerRadius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_cornerRadius) - defina o raio do canto, para cantos arredondados.
+* [*arc*.startAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_startAngle) - defina o ângulo inicial.
+* [*arc*.endAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_endAngle) - defina o ângulo final.
+* [*arc*.padAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_padAngle) - defina o ângulo entre arcos adjacentes, para arcos preenchidos.
+* [*arc*.padRadius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_padRadius) - defina o raio no qual linearizar o preenchimento.
+* [*arc*.context](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_context) - defina o contexto de renderização.
+* [*arc*.digits](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#arc_digits) - defina a precisão de saída.
+
+### [Tortas](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pies)
+
+Calcule os ângulos necessários para representar um conjunto de dados tabular como um gráfico de pizza ou rosca.
+
+* [d3.pie](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pie) - crie um novo gerador de pizza.
+* [*pie*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_pie) - calcule os ângulos do arco para o conjunto de dados fornecido.
+* [*pie*.value](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pie_value) - defina o acessador de valor.
+* [*pie*.sort](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pie_sort) - defina o comparador de ordem de classificação.
+* [*pie*.sortValues](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pie_sortValues) - defina o comparador de ordem de classificação.
+* [*pie*.startAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pie_startAngle) - defina o ângulo inicial geral.
+* [*pie*.endAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pie_endAngle) - defina o ângulo final geral.
+* [*pie*.padAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pie_padAngle) - defina o ângulo do pad entre arcos adjacentes.
+
+### [Linhas](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#lines)
+
+Uma spline ou polilinha, como em um gráfico de linha.
+
+* [d3.line](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#line) - crie um novo gerador de linha.
+* [*line*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_line) - gera uma linha para o conjunto de dados fornecido.
+* [*line*.x](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#line_x) - defina o acessador *x*.
+* [*line*.y](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#line_y) - defina o acessador *y*.
+* [*line*.defined](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#line_defined) - defina o acessador definido.
+* [*line*.curve](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#line_curve) - defina o interpolador de curva.
+* [*line*.context](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#line_context) - defina o contexto de renderização.
+* [*line*.digits](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#line_digits) - defina a precisão de saída.
+* [d3.lineRadial](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#lineRadial) - crie um novo gerador de linha radial.
+* [*lineRadial*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_lineRadial) - gera uma linha para o conjunto de dados fornecido.
+* [*lineRadial*.angle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#lineRadial_angle) - defina o acessador de ângulo.
+* [*lineRadial*.radius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#lineRadial_radius) - defina o acessor radius.
+* [*lineRadial*.defined](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#lineRadial_defined) - define o acessador definido.
+* [*lineRadial*.curve](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#lineRadial_curve) - define o interpolador de curva.
+* [*lineRadial*.context](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#lineRadial_context) - defina o contexto de renderização.
+* [*lineRadial*.digits](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#lineRadial_digits) - defina a precisão de saída.
+
+### [Áreas](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areas)
+
+Uma área, definida por uma linha superior e uma linha de base delimitadoras, como em um gráfico de área.
+
+* [d3.area](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area) - crie um novo gerador de área.
+* [*area*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_area) - gera uma área para o conjunto de dados fornecido.
+* [*area*.x](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_x) - defina os acessadores *x0* e *x1*.
+* [*area*.x0](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_x0) - defina o acessador *x* da linha de base.
+* [*area*.x1](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_x1) - define o acessador *x* da linha superior.
+* [*area*.y](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_y) - defina os acessadores *y0* e *y1*.
+* [*area*.y0](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_y0) - defina o acessador *y* da linha de base.
+* [*area*.y1](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_y1) - define o acessador *y* da linha superior.
+* [*area*.defined](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_defined) - defina o acessador definido.
+* [*area*.curve](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_curve) - defina o interpolador de curva.
+* [*area*.context](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_context) - defina o contexto de renderização.
+* [*area*.digits](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_digits) - defina a precisão de saída.
+* [*area*.lineX0](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_lineX0) - deriva uma linha para a borda esquerda de uma área.
+* [*area*.lineY0](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_lineY0) - deriva uma linha para a borda superior de uma área.
+* [*area*.lineX1](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_lineX1) - deriva uma linha para a borda direita de uma área.
+* [*area*.lineY1](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#area_lineY1) - deriva uma linha para a borda inferior de uma área.
+* [d3.areaRadial](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial) - crie um novo gerador de área radial.
+* [*areaRadial*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_areaRadial) - gera uma área para o conjunto de dados fornecido.
+* [*areaRadial*.angle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_angle) - defina os acessadores de ângulo inicial e final.
+* [*areaRadial*.startAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_startAngle) - defina o acessador de ângulo inicial.
+* [*areaRadial*.endAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_endAngle) - defina o acessador de ângulo final.
+* [*areaRadial*.radius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_radius) - defina os acessadores de raio interno e externo.
+* [*areaRadial*.innerRadius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_innerRadius) - defina o acessador de raio interno.
+* [*areaRadial*.outerRadius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_outerRadius) - defina o acessador de raio externo.
+* [*areaRadial*.defined](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_defined) - defina o acessador definido.
+* [*areaRadial*.curve](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_curve) - define o interpolador de curva.
+* [*areaRadial*.context](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_context) - defina o contexto de renderização.
+* [*areaRadial*.digits](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_digits) - defina a precisão de saída.
+* [*areaRadial*.lineStartAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_lineStartAngle) - deriva uma linha para a borda inicial de uma área.
+* [*areaRadial*.lineInnerRadius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_lineInnerRadius) - deriva uma linha para a borda interna de uma área.
+* [*areaRadial*.lineEndAngle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_lineEndAngle) - deriva uma linha para a borda final de uma área.
+* [*areaRadial*.lineOuterRadius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#areaRadial_lineOuterRadius) - deriva uma linha para a borda externa de uma área.
+
+### [Curvas](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curves)
+
+Interpolar entre pontos para produzir uma forma contínua.
+
+* [d3.curveBasis](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveBasis) - uma spline de base cúbica, repetindo os pontos finais.
+* [d3.curveBasisClosed](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveBasisClosed) - uma spline de base cúbica fechada.
+* [d3.curveBasisOpen](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveBasisOpen) - uma spline de base cúbica.
+* [d3.curveBundle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveBundle) - uma spline de base cúbica endireitada.
+* [*bundle*.beta](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveBundle_beta) - defina a tensão do pacote *beta*.
+* [d3.curveBumpX](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveBumpX) - uma spline Bézier cúbica com tangentes horizontais.
+* [d3.curveBumpY](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveBumpY) - uma spline Bézier cúbica com tangentes verticais.
+* [d3.curveCardinal](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveCardinal) - uma spline cardinal cúbica, com diferença unilateral em cada extremidade.
+* [d3.curveCardinalClosed](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveCardinalClosed) - uma spline cardinal cúbica fechada.
+* [d3.curveCardinalOpen](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveCardinalOpen) - uma spline cardinal cúbica.
+* [*cardinal*.tension](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveCardinal_tension) - defina a tensão do spline cardinal.
+* [d3.curveCatmullRom](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveCatmullRom) - uma spline Catmull–Rom cúbica, com diferença unilateral em cada extremidade.
+* [d3.curveCatmullRomClosed](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveCatmullRomClosed) - uma spline Catmull–Rom cúbica fechada.
+* [d3.curveCatmullRomOpen](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveCatmullRomOpen) - uma spline Catmull–Rom cúbica.
+* [*catmullRom*.alpha](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveCatmullRom_alpha) - defina o parâmetro Catmull–Rom *alpha*.
+* [d3.curveLinear](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveLinear) - uma polilinha.
+* [d3.curveLinearClosed](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveLinearClosed) - uma polilinha fechada.
+* [d3.curveMonotoneX](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveMonotoneX) - uma spline cúbica que, dada a monotonicidade em *x*, a preserva em * y*.
+* [d3.curveMonotoneY](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveMonotoneY) - uma spline cúbica que, dada a monotonicidade em *y*, a preserva em * x*.
+* [d3.curveNatural](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveNatural) - uma spline cúbica natural.
+* [d3.curveStep](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveStep) - uma função constante por partes.
+* [d3.curveStepAfter](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveStepAfter) - uma função constante por partes.
+* [d3.curveStepBefore](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curveStepBefore) - uma função constante por partes.
+* [*curve*.areaStart](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curve_areaStart) - inicia um novo segmento de área.
+* [*curve*.areaEnd](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curve_areaEnd) - finaliza o segmento de área atual.
+* [*curve*.lineStart](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curve_lineStart) - inicia um novo segmento de linha.
+* [*curve*.lineEnd](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curve_lineEnd) - finaliza o segmento de linha atual.
+* [*curve*.point](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#curve_point) - adiciona um ponto ao segmento de linha atual.
+
+### [Ligações](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#links)
+
+Uma curva de Bézier cúbica suave de uma fonte para um alvo.
+
+* [d3.link](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#link) - crie um novo gerador de link.
+* [d3.linkVertical](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#linkVertical) - crie um novo gerador de link vertical.
+* [d3.linkHorizontal](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#linkHorizontal) - crie um novo gerador de link horizontal.
+* [*link*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_link) - gerar um link.
+* [*link*.source](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#link_source) - defina o acessador de origem.
+* [*link*.target](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#link_target) - defina o acessador de destino.
+* [*link*.x](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#link_x) - defina o ponto *x*-accessor.
+* [*link*.y](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#link_y) - defina o ponto *y*-accessor.
+* [*link*.context](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#link_context) - defina o contexto de renderização.
+* [*link*.digits](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#link_digits) - defina a precisão de saída.
+* [d3.linkRadial](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#linkRadial) - crie um novo gerador de link radial.
+* [*linkRadial*.angle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#linkRadial_angle) - define o acessador *angle* do ponto.
+* [*linkRadial*.radius](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#linkRadial_radius) - define o acessador *radius* do ponto.
+
+### [Símbolos](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbols)
+
+Uma codificação de forma categórica, como em um gráfico de dispersão.
+
+* [d3.symbol](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbol) - crie um novo gerador de símbolos.
+* [*symbol*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_symbol) - gera um símbolo para o dado dado.
+* [*symbol*.type](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbol_type) - defina o tipo de símbolo.
+* [*symbol*.size](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbol_size) - defina o tamanho do símbolo em pixels quadrados.
+* [*symbol*.context](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbol_context) - defina o contexto de renderização.
+* [*symbol*.digits](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbol_digits) - defina a precisão de saída.
+* [d3.symbolsFill](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolsFill) - uma matriz de tipos de símbolos integrados para preenchimento.
+* [d3.symbolsStroke](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolsStroke) - uma matriz de tipos de símbolos integrados para traçado.
+* [d3.symbolAsterisk](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolAsterisk) - um asterisco; para AVC.
+* [d3.symbolCircle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolCircle) - um círculo; para preenchimento ou curso.
+* [d3.symbolCross](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolCross) - uma cruz grega com braços de igual comprimento; Para preencher.
+* [d3.symbolDiamond](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolDiamond) - um losango; Para preencher.
+* [d3.symbolDiamond2](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolDiamond2) - um quadrado girado; para AVC.
+* [d3.symbolPlus](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolPlus) - um sinal de mais; para AVC.
+* [d3.symbolSquare](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolSquare) - um quadrado; Para preencher.
+* [d3.symbolSquare2](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolSquare2) - um quadrado; para AVC.
+* [d3.symbolStar](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolStar) - uma estrela pentagonal (pentagrama); Para preencher.
+* [d3.symbolTriangle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolTriangle) - um triângulo apontando para cima; Para preencher.
+* [d3.symbolTriangle2](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolTriangle2) - um triângulo apontando para cima; para AVC.
+* [d3.symbolWye](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolWye) - uma forma de Y; Para preencher.
+* [d3.symbolX](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolX) - uma forma de X; para AVC.
+* [d3.pointRadial](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#pointRadial) - coordenadas relativas de um ponto dado um ângulo e raio.
+* [*symbolType*.draw](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#symbolType_draw) - desenhe este símbolo para o contexto dado. 
+### [Pilhas](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stacks)
+
+Empilhe as formas, posicionando uma adjacente à outra, como em um gráfico de barras empilhadas.
+
+* [d3.stack](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stack) - crie um novo gerador de pilha.
+* [*stack*](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#_stack) - gera uma pilha para o conjunto de dados fornecido.
+* [*stack*.keys](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stack_keys) - defina o acessador de chaves.
+* [*stack*.value](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stack_value) - defina o acessador de valor.
+* [*stack*.order](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stack_order) - defina o acessador do pedido.
+* [*stack*.offset](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stack_offset) - defina o acessador de deslocamento.
+* [d3.stackOrderAppearance](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOrderAppearance) - coloque a série mais antiga na parte inferior.
+* [d3.stackOrderAscending](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOrderAscending) - coloque a menor série na parte inferior.
+* [d3.stackOrderDescending](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOrderDescending) - coloque a maior série na parte inferior.
+* [d3.stackOrderInsideOut](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOrderInsideOut) - coloque as séries anteriores no meio.
+* [d3.stackOrderNone](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOrderNone) - use a ordem da série fornecida.
+* [d3.stackOrderReverse](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOrderReverse) - use o reverso da ordem da série fornecida.
+* [d3.stackOffsetExpand](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOffsetExpand) - normaliza a linha de base para zero e a linha superior para um.
+* [d3.stackOffsetDiverging](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOffsetDiverging) - positivo acima de zero; negativo abaixo de zero.
+* [d3.stackOffsetNone](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOffsetNone) - aplica uma linha de base zero.
+* [d3.stackOffsetSilhouette](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOffsetSilhouette) - centraliza o streamgraph em torno de zero.
+* [d3.stackOffsetWiggle](https://github.com/d3/d3-shape/blob/v3.2.0/README.md#stackOffsetWiggle) - minimiza a oscilação do streamgraph.
+
+## [Formatos de Tempo (d3-time-format)](https://github.com/d3/d3-time-format/tree/v4.0.0)
+
+Analisar e formatar horários, inspirados em strptime e strftime.
+
+* [d3.timeFormat](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#timeFormat) - alias para *locale*.format na localidade padrão.
+* [d3.timeParse](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#timeParse) - alias para *locale*.parse na localidade padrão.
+* [d3.utcFormat](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#utcFormat) - alias para *locale*.utcFormat na localidade padrão.
+* [d3.utcParse](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#utcParse) - alias para *locale*.utcParse na localidade padrão.
+* [d3.isoFormat](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#isoFormat) - um formatador ISO 8601 UTC.
+* [d3.isoParse](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#isoParse) - um analisador ISO 8601 UTC.
+* [*locale*.format](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#locale_format) - cria um formatador de hora.
+* [*locale*.parse](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#locale_parse) - cria um analisador de tempo.
+* [*locale*.utcFormat](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#locale_utcFormat) - cria um formatador UTC.
+* [*locale*.utcParse](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#locale_utcParse) - cria um analisador UTC.
+* [d3.timeFormatLocale](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#timeFormatLocale) - defina uma localidade personalizada.
+* [d3.timeFormatDefaultLocale](https://github.com/d3/d3-time-format/blob/v4.1.0/README.md#timeFormatDefaultLocale) - defina a localidade padrão.
+
+## [Intervalos de Tempo  (d3-time)](https://github.com/d3/d3-time/tree/v3.1.0)
+
+Uma calculadora para as peculiares convenções de tempo da humanidade.
+
+
+## [Temporizadores (d3-timer)](https://github.com/d3/d3-timer/tree/v3.0.1)
+
+Uma fila eficiente para gerenciar milhares de animações simultâneas.
+
+* [d3.now](https://github.com/d3/d3-timer/blob/v3.0.1/README.md#now) - obtenha o tempo atual de alta resolução.
+* [d3.timer](https://github.com/d3/d3-timer/blob/v3.0.1/README.md#timer) - agende um novo cronômetro.
+* [*timer*.restart](https://github.com/d3/d3-timer/blob/v3.0.1/README.md#timer_restart) - redefina a hora de início do cronômetro e o retorno de chamada.
+* [*timer*.stop](https://github.com/d3/d3-timer/blob/v3.0.1/README.md#timer_stop) - pare o cronômetro.
+* [d3.timerFlush](https://github.com/d3/d3-timer/blob/v3.0.1/README.md#timerFlush) - execute imediatamente quaisquer temporizadores qualificados.
+* [d3.timeout](https://github.com/d3/d3-timer/blob/v3.0.1/README.md#timeout) - agende um cronômetro que pare em seu primeiro retorno de chamada.
+* [d3.interval](https://github.com/d3/d3-timer/blob/v3.0.1/README.md#interval) - agende um timer que é chamado com um período configurável.
+
+## [Transições (d3-transition)](https://github.com/d3/d3-transition/tree/v3.0.1)
+
+Transições animadas para [seleções](#seleções).
+
+* [*selection*.transition](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#selection_transition) - agende uma transição para os elementos selecionados.
+* [*selection*.interrupt](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#selection_interrupt) - interrompe e cancela transições nos elementos selecionados.
+* [d3.interrupt](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#interrupt) - interrompe a transição ativa para um determinado nó.
+* [d3.transition](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition) - agende uma transição no elemento raiz do documento.
+* [*transition*.select](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_select) - agende uma transição nos elementos selecionados.
+* [*transition*.selectAll](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_selectAll) - agende uma transição nos elementos selecionados.
+* [*transition*.selectChild](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_selectChild) - selecione um elemento filho para cada elemento selecionado.
+* [*transition*.selectChildren](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_selectChildren) - selecione os elementos filhos para cada elemento selecionado.
+* [*transition*.selection](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_selection) - retorna uma seleção para esta transição.
+* [*transition*.filter](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_filter) - filtra elementos com base nos dados.
+* [*transition*.merge](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_merge) - mescla esta transição com outra.
+* [*transition*.transition](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_transition) - agende uma nova transição após esta.
+* [d3.active](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#active) - selecione a transição ativa para um determinado nó.
+* [*transition*.attr](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_attr) - entre o atributo fornecido usando o interpolador padrão.
+* [*transition*.attrTween](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_attrTween) - entre o atributo fornecido usando um interpolador personalizado.
+* [*transition*.style](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_style) - entre a propriedade de estilo fornecida usando o interpolador padrão.
+* [*transition*.styleTween](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_styleTween) - interpolação da propriedade de estilo fornecida usando um interpolador personalizado.
+* [*transition*.text](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_text) - defina o conteúdo do texto quando a transição começar.
+* [*transition*.textTween](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_textTween) - entre o texto usando um interpolador personalizado.
+* [*transition*.remove](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_remove) - remove os elementos selecionados quando a transição termina.
+* [*transition*.tween](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_tween) - execute o código personalizado durante a transição.
+* [*transition*.delay](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_delay) - especifique o atraso por elemento em milissegundos.
+* [*transition*.duration](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_duration) - especifique a duração por elemento em milissegundos.
+* [*transition*.ease](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_ease) - especifique a função de atenuação.
+* [*transition*.easeVarying](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_easeVarying) - especifica uma fábrica de funções de atenuação.
+* [*transition*.end](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_end) - uma promessa que resolve quando uma transição termina.
+* [*transition*.on](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_on) - aguarda o final de uma transição.
+* [*transition*.each](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_each) - chama uma função para cada elemento.
+* [*transition*.call](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_call) - chama uma função com esta transição.
+* [*transition*.empty](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_empty) - retorna verdadeiro se esta transição estiver vazia.
+* [*transition*.nodes](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_nodes) - retorna uma matriz de todos os elementos selecionados.
+* [*transition*.node](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_node) - retorna o primeiro elemento (não nulo).
+* [*transition*.size](https://github.com/d3/d3-transition/blob/v3.0.0/README.md#transition_size) - retorna a contagem de elementos.
+
+## [Zoom (d3-zoom)](https://github.com/d3/d3-zoom/tree/v3.0.0)
+
+Pan e zoom no SVG, HTML ou Canvas usando o mouse ou a entrada de toque.
+
+* [d3.zoom](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom) - cria um comportamento de zoom.
+* [*zoom*](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#_zoom) - aplica o comportamento de zoom aos elementos selecionados.
+* [*zoom*.transform](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_transform) - altera a transformação dos elementos selecionados.
+* [*zoom*.translateBy](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_translateBy) - traduz a transformação para os elementos selecionados.
+* [*zoom*.translateTo](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_translateTo) - traduz a transformação para os elementos selecionados.
+* [*zoom*.scaleBy](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_scaleBy) - dimensiona a transformação para os elementos selecionados.
+* [*zoom*.scaleTo](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_scaleTo) - dimensiona a transformação para os elementos selecionados.
+* [*zoom*.constrain](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_constrain) - substitui a lógica de restrição de transformação.
+* [*zoom*.filter](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_filter) - controla quais eventos de entrada iniciam o zoom.
+* [*zoom*.touchable](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_touchable) - defina o detector de suporte ao toque.
+* [*zoom*.wheelDelta](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_wheelDelta) - substitui a escala para eventos de roda.
+* [*zoom*.extent](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_extent) - defina a extensão da viewport.
+* [*zoom*.scaleExtent](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_scaleExtent) - defina o intervalo de escala permitido.
+* [*zoom*.translateExtent](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_translateExtent) - defina a extensão do mundo com zoom.
+* [*zoom*.clickDistance](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_clickDistance) - defina o limite de distância do clique.
+* [*zoom*.tapDistance](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_tapDistance) - defina o limite de distância de toque.
+* [*zoom*.duration](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_duration) - defina a duração das transições de zoom.
+* [*zoom*.interpolate](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_interpolate) - controle a interpolação das transições de zoom.
+* [*zoom*.on](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoom_on) - ouça eventos de zoom.
+* [d3.zoomTransform](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoomTransform) - obtenha a transformação de zoom para um determinado elemento.
+* [*transform*.scale](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_scale) - escala uma transformação pelo valor especificado.
+* [*transform*.translate](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_translate) - traduz uma transformação pelo valor especificado.
+* [*transform*.apply](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_apply) - aplique a transformação ao ponto especificado.
+* [*transform*.applyX](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_applyX) - aplique a transformação à coordenada *x* fornecida.
+* [*transform*.applyY](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_applyY) - aplique a transformação à coordenada *y* fornecida.
+* [*transform*.invert](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_invert) - cancela a aplicação da transformação no ponto especificado.
+* [*transform*.invertX](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_invertX) - cancela a aplicação da transformação à coordenada *x* fornecida.
+* [*transform*.invertY](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_invertY) - cancela a aplicação da transformação à coordenada *y* fornecida.
+* [*transform*.rescaleX](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_rescaleX) - aplique a transformação ao domínio de uma escala *x*.
+* [*transform*.rescaleY](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_rescaleY) - aplique a transformação a um domínio de escala *y*.
+* [*transform*.toString](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#transform_toString) - formate a transformação como uma string de transformação SVG.
+* [d3.zoomIdentity](https://github.com/d3/d3-zoom/blob/v3.0.0/README.md#zoomIdentity) - a transformação de identidade.
