@@ -4,7 +4,7 @@ D3 é uma [coleção de módulos](https://github.com/d3) que são projetados par
 
 
 
-* [Arrays](#arrays-d3-array) ([Estatística](#statistics), [Busca](#search), [Iteráveis](#iterables), [Conjuntos](#sets), [Transformações](#transformations), [Histogramas](#histograms), [Interando](#interning))
+* [Arrays](#arrays-d3-array) ([Estatística](#estatística), [Busca](#busca), [Iteráveis](#iteráveis), [Conjuntos](#conjuntos), [Transformações](#transformações), [Histogramas](#histogramas), [Interando](#interando))
 * [Eixos](#eixos-d3-axis)
 * [Brushes](#brushes-d3-brush)
 * [Chords](#chords-d3-chord)
@@ -12,24 +12,24 @@ D3 é uma [coleção de módulos](https://github.com/d3) que são projetados par
 * [Esquema de cores](#esquema-de-cores-d3-scale-chromatic)
 * [Contornos](#contornos-d3-contour)
 * [Diagrama Voronoi](#diagrama-voronoi-d3-delaunay)
-* [Dispatches](#dispatches-d3-dispatch)
+* [Despachos](#despachos-d3-dispatch)
 * [Dragging](#dragging-d3-drag)
 * [Valores separados por delimitador](#valores-separados-por-delimitador-d3-dsv)
 * [Easings](#easings-d3-ease)
 * [Fetches](#fetches-d3-fetch)
 * [Forças](#forças-d3-force)
 * [Formatos numéricos](#formatos-numéricos-d3-format)
-* [Geografias](#Geografias-d3-geo) ([Paths](#paths), [Projeções](#projeções), [Esférica matemática](#esférica-matemática), [Formas Esféricas](#formas-esféricas), [Streams](#streams), [Transformações](#Transformações))
+* [Geografias](#geografias-d3-geo) ([Paths](#paths), [Projeções](#projeções), [Esférica matemática](#esférica-matemática), [Formas Esféricas](#formas-esféricas), [Streams](#streams), [Transformações](#transformações))
 * [Hierarquias](#hierarquias-d3-hierarchy)
 * [Interpoladores](#interpoladores-d3-interpolate)
 * [Paths](#paths-d3-path)
-* [Polígonos](#polígonos-d3-polygon)
+* [Polígonos](#poligonos-d3-polygon)
 * [Quadtrees](#quadtrees-d3-quadtree)
 * [Números aleatórios](#números-aleatórios-d3-random)
-* [Escalas](#escalas-d3-scale) ([Continuos](#continuous-scales), [Sequencial](#escalas-sequenciais), [Divergente](#escalas-divergente), [Quantizar](#escalas-de-quantização), [Ordinais](#escalas-ordinais))
+* [Escalas](#escalas-d3-scale) ([Continuos](#escalas-contínuas), [Sequencial](#escalas-sequenciais), [Divergente](#escalas-divergentes), [Quantizar](#escalas-de-quantização), [Ordinais](#escalas-ordinais))
 * [Seleções](#seleções-d3-selection) ([Selecionando](#selecionando-elements), [Modificando](#modificando-elements), [Data](#junção-de-dados), [Eventos](#manipulando-eventos), [Controle](#controle-de-fluxo), [Variáveis locais](#variáveis-locais), [Namespaces](#namespaces))
-* [Formas](#formas-d3-shape) ([Arcos](#arcos), [Pies](#pies), [Linhas](#lines), [Areas](#areas), [Curvas](#curvas), [Ligações](#links), [Simbolos](#simbolos), [Pilhas](#pilhas))
-* [Formatos de hora](#formatos-de-tempo-d3-time-format)
+* [Formas](#formas-d3-shape) ([Arcos](#arcos), [Tortas](#tortas), [Linhas](#linhas), [Áreas](#áreas), [Curvas](#curvas), [Ligações](#ligações), [Símbolos](#símbolos), [Pilhas](#pilhas))
+* [Formatos de hora](#formatos-de-hora-d3-time-format)
 * [Intervalos de tempo](#intervalos-de-tempo-d3-time)
 * [Temporizadores](#temporizadores-d3-timer)
 * [Transições](#Transições-d3-transition)
@@ -149,7 +149,7 @@ Bin discrete samples into continuous, non-overlapping intervals.
 * [d3.thresholdScott](https://github.com/d3/d3-array/blob/v3.2.3/README.md#thresholdScott) - regra de binning de referência normal de Scott.
 * [d3.thresholdSturges](https://github.com/d3/d3-array/blob/v3.2.3/README.md#thresholdSturges) - Fórmula de binning de Sturges.
 
-### [Interning](https://github.com/d3/d3-array/blob/v3.2.3/README.md#interning)
+### [Interando](https://github.com/d3/d3-array/blob/v3.2.3/README.md#interning)
 
 * [d3.InternMap](https://github.com/d3/d3-array/blob/v3.2.3/README.md#InternMap) - um mapa de chave interna.
 * [d3.InternSet](https://github.com/d3/d3-array/blob/v3.2.3/README.md#InternSet) - um conjunto interno de valor.
@@ -577,7 +577,7 @@ Formatar números para consumo humano.
 * [d3.formatLocale](https://github.com/d3/d3-format/blob/v3.1.0/README.md#formatLocale) - defina uma localidade personalizada.
 * [d3.formatDefaultLocale](https://github.com/d3/d3-format/blob/v3.1.0/README.md#formatDefaultLocale) - define a localidade padrão.
 
-## [Geografias (d3-geo)](https://github.com/d3/d3-geo/tree/v3.1.0)
+### [Geografias (d3-geo)](https://github.com/d3/d3-geo/tree/v3.1.0)
 
 Projeções geográficas, formas e matemática.
 ### [Paths](https://github.com/d3/d3-geo/blob/v3.1.0/README.md#paths)
@@ -852,7 +852,7 @@ Subdivisão espacial recursiva bidimensional.
 * [*quadtree*.visit](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_visit) - visita seletivamente nós em uma quadtree.
 * [*quadtree*.visitAfter](https://github.com/d3/d3-quadtree/blob/v3.0.1/README.md#quadtree_visitAfter) - visite todos os nós em uma quadtree.
 
-## [Números aleatórios(d3-random)](https://github.com/d3/d3-random/tree/v3.0.1)
+## [Números aleatórios (d3-random)](https://github.com/d3/d3-random/tree/v3.0.1)
 
 Gere números aleatórios de várias distribuições.
 
@@ -1103,7 +1103,7 @@ Transforme o DOM selecionando elementos e juntando-se aos dados.
 * [d3.namespace](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#namespace) - qualify a prefixed XML name, such as “xlink:href”.
 * [d3.namespaces](https://github.com/d3/d3-selection/blob/v3.0.0/README.md#namespaces) - the built-in XML namespaces.
 
-## [Shapes (d3-shape)](https://github.com/d3/d3-shape/tree/v3.2.0)
+## [Formas (d3-shape)](https://github.com/d3/d3-shape/tree/v3.2.0)
 
 Primitivas gráficas para visualização.
 
